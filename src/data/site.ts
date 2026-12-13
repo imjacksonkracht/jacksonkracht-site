@@ -9,7 +9,7 @@
  * /robots.txt disallows all crawlers. Set it to true only when Jackson approves
  * launch; scripts/check.mjs verifies that both outputs follow this value.
  */
-export const indexable = false;
+export const indexable = true;
 
 export interface Link {
   label: string;
