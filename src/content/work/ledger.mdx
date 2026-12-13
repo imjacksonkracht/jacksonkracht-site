@@ -1,0 +1,72 @@
+---
+title: The Ledger
+dek: The Ledger is a personal tool I designed to help keep track of assignments, meetings, forms, and other obligations across GroupMe, Canvas, and Google Calendar. It currently runs locally on my Mac.
+description: A personal tool for consolidating information from GroupMe, Canvas, and Google Calendar into a checklist.
+summary: A personal checklist that brings together information from GroupMe, Canvas, and Google Calendar. The core tool runs locally; AI extraction of obligations from chat messages is still in development.
+category: Personal software
+order: 3
+status: personal-local
+years: "2026"
+role: Product design, requirements, and processing rules. Claude Code wrote most of the code.
+builtWith: TypeScript, Cloudflare Workers runtime (local), Claude API
+links:
+  - label: ledger.jacksonkracht.com
+    href: https://ledger.jacksonkracht.com/
+cover: ../../assets/work/ledger-hero-desktop.png
+coverAlt: The Ledger's public website, headlined "Your assignments, meetings, and deadlines in one place," beside a sample checklist of fictional items such as a missed volunteer-hours log, a problem set due tonight, and an excuse form due Saturday.
+---
+
+import Figure from "../../components/Figure.astro";
+import groupChat from "../../assets/work/ledger-group-chat-example.png";
+import hero from "../../assets/work/ledger-hero-desktop.png";
+import mobile from "../../assets/work/ledger-hero-mobile.png";
+
+## Background
+
+Between classes and student organizations, I have a lot of group chats, calendars, and other places to check for deadlines. It’s particularly easy to miss a deadline when someone sends the due date in one message and the sign-up link in another.
+
+In fall 2026, I started working on a tool to collect that information in one place. I wrote the requirements and processing rules and tested the collectors against my own accounts. Claude Code handled most of the development.
+
+<Figure
+  src={groupChat}
+  size="column"
+  alt="A fictional example from the Ledger website: two group-chat messages, one saying excuse forms are due Saturday at 11:59 p.m. and one with the link, become a single dated checklist item marked 'only if you can't attend, link attached'."
+  caption="A fictional example of a deadline and its associated link in separate messages."
+/>
+
+## How it works
+
+The Ledger collects new GroupMe messages, Canvas assignments, and Google Calendar events hourly. Assignments and calendar events can be processed directly from their structured data.
+
+For group chats, I designed a separate AI-assisted workflow that would use Claude to identify obligations, associate them with relevant links, and interpret relative dates such as “Saturday” based on when a message was sent.
+
+<Figure
+  src={mobile}
+  size="side"
+  alt="The Ledger website on a phone, showing the headline 'Your assignments, meetings, and deadlines in one place' and the start of the sample checklist."
+/>
+
+The AI workflow has been implemented, but it has not been enabled or evaluated against real conversations. I have written evaluation cases based on real messages. A nightly email summary is also planned but has not been configured.
+
+## Checklist and sync rules
+
+One of my main concerns was making sure that a failed sync would not leave me with an incomplete checklist and no warning. The tool includes several rules for handling these situations:
+
+- **Items requiring review:** Low-confidence AI results are intended to go into a separate review queue. The queue logic has been tested independently of the model.
+- **Sync warnings:** Failed connections are flagged on the checklist and calendar.
+- **Completed items:** Items I complete or dismiss stay closed.
+- **Duplicate events:** Matching rules are deliberately conservative to avoid accidentally removing legitimate events.
+- **Recurring tasks:** Recurring obligations must be configured explicitly. No recurring rules are currently active.
+
+## Current status
+
+The Ledger runs on my Mac and connects to my GroupMe, Canvas, and Google Calendar accounts. Its 123 automated tests cover data collection, date handling, duplicate merging, and sorting. Those tests do not evaluate the AI extraction step.
+
+The public project website uses fictional examples. Because the tool handles messages written by other people in shared group chats, I keep the working application and its data private.
+
+<Figure
+  src={hero}
+  size="column"
+  alt="The Ledger's public website, headlined 'Your assignments, meetings, and deadlines in one place,' beside a sample checklist of fictional items such as a missed volunteer-hours log, a problem set due tonight, and an excuse form due Saturday."
+  caption="The project website, showing a fictional checklist."
+/>

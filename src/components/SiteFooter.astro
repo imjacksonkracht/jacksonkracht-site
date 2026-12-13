@@ -1,0 +1,74 @@
+---
+import { contactLinks } from "../data/site";
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="wrap">
+    <hr />
+    <div class="site-footer__inner">
+      <p class="site-footer__name">Jackson Kracht</p>
+      {
+        contactLinks.length > 0 && (
+          <ul class="site-footer__links" aria-label="Contact and profiles">
+            {contactLinks.map((link) => (
+              <li>
+                <a href={link.href}>{link.label}</a>
+              </li>
+            ))}
+          </ul>
+        )
+      }
+      <p class="site-footer__meta">
+        © {year} Jackson Kracht
+      </p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    margin-top: var(--space-3xl);
+    padding-bottom: var(--space-xl);
+    font-size: var(--step--1);
+    color: var(--ink-subtle);
+  }
+
+  .site-footer__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--space-s) var(--space-l);
+    padding-top: var(--space-l);
+  }
+
+  .site-footer__name {
+    font-family: var(--font-serif);
+    font-size: 1.0625rem;
+    color: var(--ink);
+  }
+
+  .site-footer__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2xs) var(--space-m);
+    list-style: none;
+  }
+
+  .site-footer__links a {
+    color: var(--ink-muted);
+  }
+
+  .site-footer__meta {
+    margin-left: auto;
+  }
+
+  @media (max-width: 40rem) {
+    .site-footer__inner {
+      flex-direction: column;
+    }
+    .site-footer__meta {
+      margin-left: 0;
+    }
+  }
+</style>

@@ -1,0 +1,362 @@
+/* ==========================================================================
+   jacksonkracht.com — global styles
+   Plain CSS. Tokens first, then base elements, then shared layout helpers.
+   ========================================================================== */
+
+@import "@fontsource-variable/newsreader/opsz.css";
+@import "@fontsource-variable/newsreader/opsz-italic.css";
+@import "@fontsource-variable/public-sans/wght.css";
+@import "@fontsource-variable/public-sans/wght-italic.css";
+
+/* --- Tokens -------------------------------------------------------------- */
+:root {
+  /* Color — contrast ratios measured against #FFFFFF */
+  --paper: #ffffff;
+  --ink: #171717;        /* 17.9:1 — body text and headlines */
+  --ink-muted: #4d4d4d;  /*  8.5:1 — descriptions, secondary text */
+  --ink-subtle: #6b6b6b; /*  5.3:1 — labels, dates (AA for small text) */
+  --rule: #e3e3e1;       /* thin dividers; decorative, not text */
+  --accent: #2e5a43;     /*  7.9:1 — muted dark green for links, labels */
+  --accent-strong: #1f4231;
+
+  /* Type families */
+  --font-serif: "Newsreader Variable", "Iowan Old Style", "Palatino Linotype",
+    Palatino, Georgia, serif;
+  --font-sans: "Public Sans Variable", -apple-system, BlinkMacSystemFont,
+    "Segoe UI", Helvetica, Arial, sans-serif;
+
+  /* Type scale — fluid between ~375px and ~1280px viewports */
+  --step--1: clamp(0.8125rem, 0.79rem + 0.1vw, 0.875rem);   /* labels, meta */
+  --step-0: clamp(1rem, 0.96rem + 0.18vw, 1.0625rem);       /* body */
+  --step-1: clamp(1.125rem, 1.06rem + 0.3vw, 1.3125rem);    /* lead copy */
+  --step-2: clamp(1.375rem, 1.24rem + 0.6vw, 1.75rem);      /* list titles */
+  --step-3: clamp(1.75rem, 1.5rem + 1.1vw, 2.5rem);         /* section heads */
+  --step-hero: clamp(2.5rem, 1.6rem + 3.9vw, 4.75rem);      /* hero headline */
+
+  /* Spacing — a simple 4px-based ladder */
+  --space-2xs: 0.25rem;
+  --space-xs: 0.5rem;
+  --space-s: 0.75rem;
+  --space-m: 1.25rem;
+  --space-l: 2rem;
+  --space-xl: 3.25rem;
+  --space-2xl: clamp(4rem, 3rem + 4vw, 6.5rem);
+  --space-3xl: clamp(5rem, 3.5rem + 6vw, 9rem);
+
+  /* Layout */
+  --page-max: 76rem;
+  --page-gutter: clamp(1.25rem, 0.6rem + 3vw, 3rem);
+  --measure: 62ch;
+  --rule-width: 1px;
+}
+
+/* --- Base ---------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: var(--step-0);
+  line-height: 1.6;
+  font-feature-settings: "kern", "liga";
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+p {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+  text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+  transition: color 120ms ease, text-decoration-color 120ms ease;
+}
+
+a:hover {
+  color: var(--accent);
+  text-decoration-color: currentColor;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 1px;
+}
+
+::selection {
+  background: #dce8e0;
+  color: var(--ink);
+}
+
+hr {
+  border: 0;
+  border-top: var(--rule-width) solid var(--rule);
+  margin: 0;
+}
+
+/* --- Shared helpers ------------------------------------------------------ */
+.wrap {
+  width: 100%;
+  max-width: var(--page-max);
+  margin-inline: auto;
+  padding-inline: var(--page-gutter);
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  left: var(--page-gutter);
+  top: -100px;
+  z-index: 10;
+  padding: var(--space-xs) var(--space-s);
+  background: var(--paper);
+  color: var(--ink);
+  font-size: var(--step--1);
+}
+
+.skip-link:focus {
+  top: var(--space-s);
+}
+
+/* Small uppercase label used for categories and section kickers */
+.label {
+  font-family: var(--font-sans);
+  font-size: var(--step--1);
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-subtle);
+}
+
+/* --- Motion -------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* --- Essay body (Writing pages) --- */
+.essay-body {
+  max-width: var(--measure);
+}
+
+.essay-body > h2 {
+  margin-top: var(--space-xl);
+  margin-bottom: var(--space-s);
+  font-size: var(--step-2);
+  font-variation-settings: "opsz" 36;
+}
+
+.essay-body > h2:first-child {
+  margin-top: 0;
+}
+
+.essay-body p {
+  color: #2e2e2e;
+}
+
+.essay-body > p + p {
+  margin-top: var(--space-m);
+}
+
+.essay-body strong {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.essay-body em {
+  font-family: var(--font-serif);
+  font-size: 1.06em;
+}
+
+.table-wrap {
+  margin-block: var(--space-l);
+  overflow-x: auto;
+}
+
+.essay-body table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--step--1);
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+.essay-body caption {
+  margin-bottom: var(--space-s);
+  text-align: left;
+  font-size: var(--step--1);
+  color: var(--ink-subtle);
+}
+
+.essay-body th,
+.essay-body td {
+  padding: var(--space-xs) var(--space-s) var(--space-xs) 0;
+  text-align: right;
+  border-bottom: var(--rule-width) solid var(--rule);
+}
+
+.essay-body th:first-child {
+  text-align: left;
+}
+
+.essay-body thead th {
+  font-weight: 500;
+  color: var(--ink-subtle);
+  border-bottom-color: var(--ink);
+}
+
+.essay-body tbody th {
+  font-weight: 400;
+}
+
+.essay-body tbody tr:last-child th,
+.essay-body tbody tr:last-child td {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* ==========================================================================
+   Work case studies. Same reading column as the Writing pages, plus figures.
+   Figures fill the text column exactly: same left and right edges as the
+   paragraphs, no breakout into the metadata column.
+   ========================================================================== */
+.essay-body--work {
+  max-width: var(--measure);
+}
+
+.essay-body--work::after {
+  content: "";
+  display: block;
+  clear: both;
+}
+
+.essay-body--work > p + ul,
+.essay-body--work > p + ol,
+.essay-body--work > ul + p,
+.essay-body--work > ol + p,
+.essay-body--work > .fig + p,
+.essay-body--work > .fig--side + ul {
+  margin-top: var(--space-m);
+}
+
+.essay-body--work > ul,
+.essay-body--work > ol {
+  padding-left: 1.25rem;
+  color: #2e2e2e;
+}
+
+.essay-body--work li + li {
+  margin-top: var(--space-xs);
+}
+
+.essay-body--work li::marker {
+  color: var(--ink-subtle);
+}
+
+.essay-body--work a {
+  text-decoration-color: color-mix(in srgb, var(--accent) 55%, transparent);
+}
+
+/* --- Figures --- */
+.fig {
+  margin: var(--space-xl) 0;
+}
+
+.fig img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.fig--edge img {
+  outline: var(--rule-width) solid var(--rule);
+  outline-offset: -1px;
+}
+
+.fig figcaption {
+  margin-top: var(--space-s);
+  font-size: var(--step--1);
+  line-height: 1.5;
+  color: var(--ink-subtle);
+}
+
+/* Side: a narrow image floated right inside the text column */
+.essay-body--work > .fig--side {
+  float: right;
+  clear: right;
+  width: 15rem;
+  max-width: 40%;
+  margin: 0.4rem 0 var(--space-l) var(--space-l);
+}
+
+@media (max-width: 47.99rem) {
+  .essay-body--work > .fig--side {
+    float: none;
+    width: 72%;
+    max-width: 18rem;
+    margin: var(--space-l) 0;
+  }
+}

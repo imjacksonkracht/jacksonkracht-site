@@ -1,0 +1,19 @@
+# Dependencies and build output
+node_modules/
+dist/
+.astro/
+
+# Local and OS files
+.DS_Store
+.env
+.env.*
+*.log
+.vscode/
+.idea/
+
+# Private material: never in the public build or repository.
+# docs/ holds internal notes, editorial reviews, the handoff and review screenshots.
+# private/ holds unpublished drafts, superseded and unused assets, document sources
+# and the project-specific check patterns.
+docs/
+private/

@@ -1,0 +1,57 @@
+---
+title: IMF Lending and Central Bank Independence
+kind: Research paper
+course: INR 4931, University of Florida
+date: December 2026
+sortDate: 2026-12-05
+summary: An analysis of the relationship between IMF program participation and reforms to central bank independence across 183 countries between 2013 and 2023. All five models produced positive estimates, but none were statistically significant.
+dek: I examined whether participation in an International Monetary Fund (IMF) program is associated with subsequent reforms that increase central bank independence. Across 183 countries from 2013 to 2023, I found a positive but statistically insignificant association in all five models.
+description: An undergraduate research paper examining IMF program participation and central bank independence reforms in 183 countries from 2013 to 2023.
+status: complete
+# Final submitted paper (December 5, 2026), re-exported December 12, 2026 with only the title-page course name corrected; privacy-reviewed before publication.
+pdf: /jackson-kracht-imf-central-bank-independence.pdf
+---
+
+## Research question
+
+Previous research has found that IMF programs with explicit conditions related to central bank independence are associated with subsequent increases in independence. However, most IMF programs do not include such a condition.
+
+My paper examines whether a similar relationship exists for IMF participation more broadly, regardless of whether a program includes a condition specifically related to the central bank.
+
+## Data and methodology
+
+I combined Ana Carolina Garriga’s 2025 dataset on the legal independence of central banks with Thomas Stubbs’s dataset of IMF programs. After standardizing country codes and removing unmatched observations, I had a balanced panel of 2,013 country-years across 183 countries from 2013 to 2023.
+
+The dependent variable is whether a country enacted a reform increasing its central bank’s legal independence in a given year. The main independent variable is whether the country participated in an active IMF program in the previous year. I estimated five linear probability models, incorporating year effects, a control for existing central bank independence, and two robustness checks. Standard errors were clustered by country.
+
+## Findings
+
+Only 32 of the 2,013 country-years included a reform that increased central bank independence. Reforms were more common among countries with an active IMF program in the previous year.
+
+<div class="table-wrap">
+<table>
+  <caption>Positive central bank independence reforms by prior-year IMF participation, 2013–2023</caption>
+  <thead>
+    <tr><th scope="col">Prior-year IMF program</th><th scope="col">Country-years</th><th scope="col">Reforms</th><th scope="col">Reform rate</th></tr>
+  </thead>
+  <tbody>
+    <tr><th scope="row">No</th><td>1,513</td><td>21</td><td>1.39%</td></tr>
+    <tr><th scope="row">Yes</th><td>500</td><td>11</td><td>2.20%</td></tr>
+    <tr><th scope="row">All</th><td>2,013</td><td>32</td><td>1.59%</td></tr>
+  </tbody>
+</table>
+</div>
+
+In the fullest main model, prior IMF participation was associated with a 1.19 percentage-point increase in the estimated probability of reform (95% confidence interval: approximately −0.43 to 2.82 percentage points; p = 0.15). None of the five models reached statistical significance at the 5% level. I therefore could not reject the null hypothesis, though this does not establish that the IMF has no effect.
+
+I also found that countries with higher existing levels of central bank independence were significantly less likely to enact further positive reforms (p < 0.001).
+
+## Limitations
+
+The relatively small number of reforms limits statistical power. Countries are not randomly assigned to IMF programs, and economic conditions may influence both program participation and the likelihood of reform. The dataset also measures legal independence rather than independence in practice.
+
+Because the study does not distinguish programs with central-bank-specific conditions from those without, the findings do not contradict earlier research on targeted IMF conditionality. Further research would be needed to examine the effect of those conditions separately.
+
+## AI assistance
+
+As disclosed in the paper, I used AI tools to assist with research, data cleaning, Python code, model specification, figure formatting, and proofreading. I ran the analysis in Google Colab, reviewed the outputs, and prepared the final tables and figures.

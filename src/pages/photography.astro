@@ -1,0 +1,232 @@
+---
+import { Image } from "astro:assets";
+import Base from "../layouts/Base.astro";
+import co2 from "../assets/photos/swamp-fest-co2-cannons-01-2560.avif";
+import silhouette from "../assets/photos/petty-theft-guitarist-silhouette-01-2560.avif";
+import guitar from "../assets/photos/live-from-the-lawn-guitar-detail-01-2048.avif";
+import stage from "../assets/photos/gator-jam-stage-01-2048.avif";
+import mascots from "../assets/photos/homecoming-parade-mascots-01-2048.avif";
+import grill from "../assets/photos/gator-grill-club-food-01-2048.avif";
+
+const portfolio = "https://photosbyjackson.org/";
+---
+
+<Base
+  title="Photography"
+  description="Concert, campus event, and portrait photography by Jackson Kracht. Full portfolio at photosbyjackson.org."
+>
+  <div class="wrap">
+    <header class="page-head">
+      <p class="label page-head__kicker">Photography</p>
+      <h1 class="page-head__title">Concerts, campus events, and portraits</h1>
+      <div class="page-head__cols">
+        <p>
+          Photography is a big part of my involvement at UF. I primarily shoot concerts, campus
+          events, and portraits, much of it through my work with Student Government Productions
+          and Florida Cicerones. I also do graphic design for student organizations, including
+          work in Adobe Illustrator.
+        </p>
+        <p>
+          I’ve included a few of my favorite photos below. My full portfolio and event galleries
+          are available at <a href={portfolio}>photosbyjackson.org</a>.
+        </p>
+      </div>
+    </header>
+
+    <div class="photos">
+      <figure class="photo photo--full">
+        <Image
+          src={co2}
+          alt="A concert stage at night. Jets of white CO2 vapor shoot diagonally across the frame above a crowd with raised hands, while the performer stands at the front of the stage."
+          widths={[800, 1280, 1800, 2560]}
+          sizes="(min-width: 76rem) 70rem, 100vw"
+          loading="eager"
+        />
+        <figcaption>Swamp Fest</figcaption>
+      </figure>
+
+      <div class="photos__row photos__row--a">
+        <figure class="photo">
+          <Image
+            src={silhouette}
+            alt="A guitarist and microphone stand in black silhouette against a bright orange and blue projected backdrop."
+            widths={[640, 1000, 1600]}
+            sizes="(min-width: 48rem) 42rem, 100vw"
+          />
+          <figcaption>Petty Theft</figcaption>
+        </figure>
+        <figure class="photo">
+          <Image
+            src={guitar}
+            alt="A close-up of a musician's hands on a white electric guitar, photographed outdoors in warm light."
+            widths={[480, 800, 1313]}
+            sizes="(min-width: 48rem) 26rem, 100vw"
+          />
+          <figcaption>Live From the Lawn</figcaption>
+        </figure>
+      </div>
+
+      <div class="photos__row photos__row--b">
+        <figure class="photo photo--tall">
+          <Image
+            src={stage}
+            alt="A tall view of a lit outdoor stage at night, with performers and crew on stage under red and green lights and metal truss."
+            widths={[480, 800, 1200]}
+            sizes="(min-width: 48rem) 24rem, 100vw"
+          />
+          <figcaption>Gator Jam</figcaption>
+        </figure>
+        <div class="photos__stack">
+          <figure class="photo">
+            <Image
+              src={mascots}
+              alt="UF mascots Albert and Alberta Gator, in orange and blue jerseys, wave from a parade float in front of a brick building."
+              widths={[640, 1000, 1600]}
+              sizes="(min-width: 48rem) 44rem, 100vw"
+            />
+            <figcaption>Homecoming Parade</figcaption>
+          </figure>
+          <figure class="photo">
+            <Image
+              src={grill}
+              alt="Gloved hands slice grilled steak on a wooden cutting board beside a tray of sausages."
+              widths={[640, 1000, 1600]}
+              sizes="(min-width: 48rem) 44rem, 100vw"
+            />
+            <figcaption>Gator Grill Club</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+
+    <aside class="portfolio-link" aria-label="Full portfolio">
+      <p class="label">Full portfolio</p>
+      <p class="portfolio-link__line">
+        <a href={portfolio}>photosbyjackson.org</a>
+      </p>
+      <p class="portfolio-link__note">Concerts, campus events, and portraits.</p>
+    </aside>
+  </div>
+</Base>
+
+<style>
+  .page-head {
+    padding-block: var(--space-2xl) var(--space-xl);
+  }
+
+  .page-head__kicker {
+    margin-bottom: var(--space-m);
+    color: var(--accent);
+  }
+
+  .page-head__title {
+    max-width: 22ch;
+    font-size: clamp(2.125rem, 1.4rem + 2.8vw, 3.75rem);
+    font-variation-settings: "opsz" 72;
+    line-height: 1.06;
+    letter-spacing: -0.02em;
+  }
+
+  .page-head__cols {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-m) var(--space-xl);
+    margin-top: var(--space-xl);
+    padding-top: var(--space-m);
+    border-top: var(--rule-width) solid var(--ink);
+    max-width: 58rem;
+    color: var(--ink-muted);
+  }
+
+  /* --- Photo arrangement --- */
+  .photos {
+    display: grid;
+    gap: clamp(1.25rem, 0.5rem + 2.5vw, 2.5rem);
+  }
+
+  .photo {
+    margin: 0;
+  }
+
+  .photo :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .photo figcaption {
+    margin-top: var(--space-xs);
+    font-size: var(--step--1);
+    color: var(--ink-subtle);
+  }
+
+  .photos__row {
+    display: grid;
+    gap: inherit;
+    align-items: start;
+  }
+
+  /* Landscape + portrait, matched heights via aspect ratios */
+  .photos__row--a {
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 0.667fr);
+  }
+
+  /* Tall stage photo beside two stacked landscapes */
+  .photos__row--b {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.6fr);
+  }
+
+  .photos__stack {
+    display: grid;
+    gap: inherit;
+  }
+
+  .photo--tall :global(img) {
+    aspect-ratio: 2048 / 3641;
+  }
+
+  /* --- Portfolio link --- */
+  .portfolio-link {
+    margin-top: var(--space-2xl);
+    padding-top: var(--space-l);
+    border-top: var(--rule-width) solid var(--ink);
+  }
+
+  .portfolio-link__line {
+    overflow-wrap: anywhere; /* the domain is one long word at very narrow widths */
+    margin-top: var(--space-xs);
+    font-family: var(--font-serif);
+    font-size: var(--step-hero);
+    font-variation-settings: "opsz" 72;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+  }
+
+  .portfolio-link__line a {
+    color: var(--accent);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.12em;
+  }
+
+  .portfolio-link__line a::after {
+    content: " →";
+  }
+
+  .portfolio-link__note {
+    margin-top: var(--space-s);
+    font-size: var(--step--1);
+    color: var(--ink-subtle);
+  }
+
+  @media (max-width: 47.99rem) {
+    .page-head__cols,
+    .photos__row--a,
+    .photos__row--b {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .photo--tall {
+      max-width: 22rem;
+    }
+  }
+</style>
