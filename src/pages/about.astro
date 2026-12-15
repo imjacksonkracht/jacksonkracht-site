@@ -7,47 +7,14 @@ import { contactLinks, email } from "../data/site";
   title="About"
   description="Learn more about Jackson Kracht, a University of Florida political science student interested in law, public policy, accessibility, and technology."
 >
-  <article class="about wrap">
-    <header class="page-head">
-      <p class="label page-head__kicker">About</p>
-      <h1 class="page-head__title">A little about me</h1>
+  <article class="wrap">
+    <header class="page-intro">
+      <h1>A little about me</h1>
     </header>
 
-    <div class="about__layout">
-      <aside class="about__aside" aria-label="At a glance">
-        <dl class="facts">
-          <div>
-            <dt class="label">Education</dt>
-            <dd>
-              University of Florida<br />
-              B.A. Political Science<br />
-              Minor in Public Service<br />
-              Expected Spring 2029
-            </dd>
-          </div>
-          <div>
-            <dt class="label">Interests</dt>
-            <dd>Law, public policy, accessibility, public interest technology</dd>
-          </div>
-          <div>
-            <dt class="label">Contact</dt>
-            <dd>
-              <ul class="facts__links">
-                {
-                  contactLinks.map((link) => (
-                    <li>
-                      <a href={link.href}>{link.label}</a>
-                    </li>
-                  ))
-                }
-              </ul>
-            </dd>
-          </div>
-        </dl>
-      </aside>
-
-      <div class="prose">
-        <p class="prose__lead">
+    <div class="reading-layout">
+      <div class="essay-body">
+        <p class="about-lead">
           I’m from Winter Park, Florida, and I’m majoring in Political Science with a minor in
           Public Service at the University of Florida. I plan to attend law school after
           graduating. I’ve spent the past few years working in legal offices, getting involved in
@@ -60,7 +27,10 @@ import { contactLinks, email } from "../data/site";
           I worked as a legal assistant at Kracht Law Firm, my family’s real estate, business, and
           probate practice in Winter Park, during the summers of 2024, 2025, and 2026. One of my
           projects there was <a href="/work/lexsheet/">LexSheet</a>, a calculator designed to
-          help clients estimate the cost of a real estate closing. I later worked on the firm’s
+          help clients estimate the cost of a real estate closing.
+        </p>
+        <p>
+          I later worked on the firm’s
           new website and <a href="/work/kracht-law-firm/">A Florida Probate</a>, a site that
           explains the probate process in Florida. I was responsible for the websites and their
           development process; an attorney at the firm reviewed the legal content.
@@ -128,113 +98,48 @@ import { contactLinks, email } from "../data/site";
           download my <a href="/jackson-kracht-resume.pdf">résumé</a>.
         </p>
       </div>
+
+      <aside aria-label="At a glance">
+        <dl class="facts">
+          <div>
+            <dt>Education</dt>
+            <dd>
+              University of Florida<br />
+              B.A. Political Science<br />
+              Minor in Public Service<br />
+              Expected Spring 2029
+            </dd>
+          </div>
+          <div>
+            <dt>Interests</dt>
+            <dd>Law, public policy, accessibility, public interest technology</dd>
+          </div>
+          <div>
+            <dt>Contact</dt>
+            <dd>
+              <ul class="facts__links">
+                {
+                  contactLinks.map((link) => (
+                    <li>
+                      <a href={link.href}>{link.label}</a>
+                    </li>
+                  ))
+                }
+              </ul>
+            </dd>
+          </div>
+        </dl>
+      </aside>
     </div>
   </article>
 </Base>
 
 <style>
-  .page-head {
-    padding-block: var(--space-2xl) var(--space-xl);
-    border-bottom: var(--rule-width) solid var(--ink);
-  }
-
-  .page-head__kicker {
-    margin-bottom: var(--space-m);
-    color: var(--accent);
-  }
-
-  .page-head__title {
-    max-width: 22ch;
-    font-size: clamp(2.125rem, 1.4rem + 2.8vw, 3.75rem);
-    font-variation-settings: "opsz" 72;
-    line-height: 1.06;
-    letter-spacing: -0.02em;
-  }
-
-  .about__layout {
-    display: grid;
-    grid-template-columns: 15rem minmax(0, 1fr);
-    column-gap: var(--space-l);
-    padding-top: var(--space-xl);
-  }
-
-  /* --- At a glance --- */
-  .facts {
-    margin: 0;
-    font-size: var(--step--1);
-    line-height: 1.55;
-    color: var(--ink-muted);
-  }
-
-  .facts > div + div {
-    margin-top: var(--space-m);
-    padding-top: var(--space-m);
-    border-top: var(--rule-width) solid var(--rule);
-  }
-
-  .facts dt {
-    margin-bottom: var(--space-2xs);
-  }
-
-  .facts dd {
-    margin: 0;
-  }
-
-  .facts__links {
-    list-style: none;
-  }
-
-  .facts__links li + li {
-    margin-top: 0.2rem;
-  }
-
-  /* --- Prose --- */
-  .prose {
-    max-width: var(--measure);
-  }
-
-  .prose__lead {
+  .essay-body .about-lead {
     font-family: var(--font-serif);
     font-size: var(--step-2);
     font-variation-settings: "opsz" 28;
     line-height: 1.4;
     color: var(--ink);
-  }
-
-  .prose h2 {
-    margin-top: var(--space-xl);
-    margin-bottom: var(--space-s);
-    font-size: var(--step-2);
-    font-variation-settings: "opsz" 36;
-  }
-
-  .prose p {
-    color: #2e2e2e;
-  }
-
-  .prose p + p {
-    margin-top: var(--space-m);
-  }
-
-  .prose em {
-    font-family: var(--font-serif);
-    font-size: 1.06em;
-  }
-
-  .prose a {
-    text-decoration-color: color-mix(in srgb, var(--accent) 55%, transparent);
-  }
-
-  @media (max-width: 47.99rem) {
-    .about__layout {
-      grid-template-columns: minmax(0, 1fr);
-      row-gap: var(--space-xl);
-    }
-
-    .about__aside {
-      order: 2;
-      padding-top: var(--space-l);
-      border-top: var(--rule-width) solid var(--rule);
-    }
   }
 </style>

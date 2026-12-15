@@ -18,34 +18,36 @@ const d = piece.data;
     <header class="essay__head">
       <p class="essay__crumbs">
         <a href="/writing/">Writing</a>
-        <span aria-hidden="true">/</span>
-        <span class="label essay__kind">{d.kind}</span>
       </p>
       <h1 class="essay__title">{d.title}</h1>
       <p class="essay__dek">{d.dek ?? d.summary}</p>
     </header>
 
-    <div class="essay__layout">
-      <aside class="essay__aside" aria-label="About this piece">
+    <div class="reading-layout">
+      <div class="essay-body">
+        <Content />
+      </div>
+
+      <aside aria-label="About this piece">
         <dl class="facts">
           <div>
-            <dt class="label">Type</dt>
+            <dt>Type</dt>
             <dd>{d.kind}, undergraduate coursework</dd>
           </div>
           {
             d.course && (
               <div>
-                <dt class="label">Course</dt>
+                <dt>Course</dt>
                 <dd>{d.course}</dd>
               </div>
             )
           }
           <div>
-            <dt class="label">Date</dt>
+            <dt>Date</dt>
             <dd>{d.date}</dd>
           </div>
           <div>
-            <dt class="label">Full text</dt>
+            <dt>Full text</dt>
             <dd>
               {
                 d.pdf ? (
@@ -60,102 +62,8 @@ const d = piece.data;
           </div>
         </dl>
       </aside>
-
-      <div class="essay-body">
-        <Content />
-      </div>
     </div>
 
     <p class="essay__back"><a href="/writing/">All writing</a></p>
   </article>
 </Base>
-
-<style>
-  .essay__head {
-    padding-block: var(--space-2xl) var(--space-xl);
-    border-bottom: var(--rule-width) solid var(--ink);
-  }
-
-  .essay__crumbs {
-    display: flex;
-    align-items: baseline;
-    gap: var(--space-s);
-    margin-bottom: var(--space-l);
-    font-size: var(--step--1);
-    color: var(--ink-subtle);
-  }
-
-  .essay__crumbs a {
-    color: var(--ink-muted);
-  }
-
-  .essay__kind {
-    color: var(--accent);
-  }
-
-  .essay__title {
-    max-width: 18ch;
-    font-size: var(--step-hero);
-    font-variation-settings: "opsz" 72;
-    line-height: 1.03;
-    letter-spacing: -0.022em;
-  }
-
-  .essay__dek {
-    margin-top: var(--space-l);
-    max-width: 42rem;
-    font-family: var(--font-serif);
-    font-size: var(--step-2);
-    font-variation-settings: "opsz" 28;
-    line-height: 1.4;
-    color: var(--ink-muted);
-  }
-
-  .essay__layout {
-    display: grid;
-    grid-template-columns: 15rem minmax(0, 1fr);
-    column-gap: var(--space-l);
-    padding-top: var(--space-xl);
-  }
-
-  .facts {
-    margin: 0;
-    font-size: var(--step--1);
-    line-height: 1.55;
-    color: var(--ink-muted);
-  }
-
-  .facts > div + div {
-    margin-top: var(--space-m);
-    padding-top: var(--space-m);
-    border-top: var(--rule-width) solid var(--rule);
-  }
-
-  .facts dt {
-    margin-bottom: var(--space-2xs);
-  }
-
-  .facts dd {
-    margin: 0;
-  }
-
-  .essay__back {
-    margin-top: var(--space-3xl);
-    padding-top: var(--space-l);
-    border-top: var(--rule-width) solid var(--ink);
-    font-size: var(--step--1);
-  }
-
-  @media (max-width: 47.99rem) {
-    .essay__layout {
-      grid-template-columns: minmax(0, 1fr);
-      row-gap: var(--space-xl);
-    }
-
-    .essay__aside {
-      order: 2;
-      padding-top: var(--space-l);
-      border-top: var(--rule-width) solid var(--rule);
-    }
-  }
-</style>

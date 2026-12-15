@@ -144,6 +144,7 @@ if (JSON.stringify(sitemapRoutes) !== JSON.stringify([...expectedRoutes].sort())
 // --- Files that must not ship ------------------------------------------------
 for (const f of files) {
   const name = rel(f);
+  if (/^(?:api\/)?keystatic(?:[./]|$)/i.test(name)) fail(`editor route in build: ${name}`);
   if (/^docs\/|review\/|private\/|\.mdx?$|EDITORIAL|HANDOFF/i.test(name)) fail(`private file in build: ${name}`);
 }
 const pdfs = files.filter((f) => extname(f) === ".pdf").map(rel).sort();

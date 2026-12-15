@@ -11,6 +11,9 @@ npm run verify   # checks the build in dist/ (run after build)
 
 Working from both a Mac and a Windows PC: see [CROSS-PLATFORM-SETUP.md](CROSS-PLATFORM-SETUP.md).
 
+For the local LexSheet editor, see [CONTENT-EDITING.md](CONTENT-EDITING.md).
+Run `npm run editor` to serve both the dashboard and article preview.
+
 ## Where things live
 
 - `src/data/site.ts`: contact links, the homepage "Selected work" list, and the launch switch (`indexable`).

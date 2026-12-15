@@ -1,0 +1,36 @@
+---
+import ProjectImage from "./ProjectImage.astro";
+
+interface Props {
+  first: string;
+  firstAlt: string;
+  firstCaption?: string;
+  second: string;
+  secondAlt: string;
+  secondCaption?: string;
+  caption?: string;
+}
+
+const { first, firstAlt, firstCaption, second, secondAlt, secondCaption, caption } = Astro.props;
+---
+
+<figure class="fig pair">
+  <div>
+    <ProjectImage image={first} alt={firstAlt} caption={firstCaption} />
+    <ProjectImage image={second} alt={secondAlt} caption={secondCaption} />
+  </div>
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>
+
+<style>
+  .pair { clear: both; }
+  .pair > div {
+    display: grid;
+    gap: var(--space-m);
+    align-items: start;
+  }
+  .pair :global(.project-image) { margin: 0; }
+  @media (min-width: 48rem) {
+    .pair > div { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+</style>

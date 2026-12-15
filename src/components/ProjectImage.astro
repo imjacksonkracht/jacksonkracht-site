@@ -1,0 +1,55 @@
+---
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+
+interface Props {
+  image: string;
+  alt: string;
+  caption?: string;
+  size?: "column" | "small" | "medium" | "wide";
+  align?: "left" | "right";
+}
+
+const { image, alt, caption, size = "column", align } = Astro.props;
+const assets = import.meta.glob<{ default: ImageMetadata }>(
+  "/src/assets/work/*/*.{png,jpg,jpeg,webp,avif}",
+);
+const load = assets[image];
+if (!load || !alt?.trim()) throw new Error(`Check the project image and alt text for ${image}`);
+const { default: src } = await load();
+const max = align ? 18 : { small: 16, medium: 28, column: 41, wide: 45 }[size];
+const widths = [...new Set([320, 480, 720, 1000, 1312, 1600, src.width].filter(w => w <= src.width))];
+---
+
+<figure
+  class:list={["fig", "fig--edge", "project-image", `fig--${size}`, align && `wrap-${align}`]}
+  style={`--source-width: ${src.width}px`}
+>
+  <Image src={src} alt={alt} widths={widths} sizes={`(min-width: 48rem) ${max}rem, 100vw`} loading="lazy" decoding="async" />
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>
+
+<style>
+  .project-image {
+    clear: both;
+    width: min(100%, var(--source-width));
+  }
+
+  .fig--small { max-width: 16rem; }
+  .fig--medium { max-width: 28rem; }
+
+  /* Use only the open gutter before the sidebar. */
+  @media (min-width: 68rem) {
+    .fig--wide { width: min(calc(100% + 4rem), var(--source-width)); }
+  }
+
+  @media (min-width: 48rem) {
+    .wrap-left, .wrap-right {
+      max-width: 42%;
+      margin-block: 0.3rem var(--space-m);
+    }
+    .wrap-left { float: left; margin-right: var(--space-m); }
+    .wrap-right { float: right; margin-left: var(--space-m); }
+    .fig--small:is(.wrap-left, .wrap-right) { max-width: min(30%, 12rem); }
+  }
+</style>

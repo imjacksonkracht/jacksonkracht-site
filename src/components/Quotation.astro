@@ -1,0 +1,13 @@
+---
+interface Props {
+  quote: string;
+  attribution?: string;
+}
+
+const { quote, attribution } = Astro.props;
+---
+
+<figure class="quotation">
+  <blockquote>{quote}</blockquote>
+  {attribution && <figcaption>{attribution}</figcaption>}
+</figure>
