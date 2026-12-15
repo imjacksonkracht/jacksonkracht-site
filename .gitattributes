@@ -1,0 +1,15 @@
+# Same line endings on macOS and Windows: text files are stored and checked out
+# with LF, whatever core.autocrlf is set to on either computer.
+* text=auto eol=lf
+
+# Binary files: never touch line endings or try to diff them.
+*.png  binary
+*.jpg  binary
+*.jpeg binary
+*.avif binary
+*.webp binary
+*.gif  binary
+*.ico  binary
+*.pdf  binary
+*.woff binary
+*.woff2 binary

@@ -5,6 +5,7 @@ dist/
 
 # Local and OS files
 .DS_Store
+Thumbs.db
 .env
 .env.*
 *.log

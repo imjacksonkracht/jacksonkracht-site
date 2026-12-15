@@ -9,6 +9,8 @@ npm run build    # static output in dist/
 npm run verify   # checks the build in dist/ (run after build)
 ```
 
+Working from both a Mac and a Windows PC: see [CROSS-PLATFORM-SETUP.md](CROSS-PLATFORM-SETUP.md).
+
 ## Where things live
 
 - `src/data/site.ts`: contact links, the homepage "Selected work" list, and the launch switch (`indexable`).
