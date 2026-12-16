@@ -140,7 +140,7 @@ export default config({
       schema: {
         heading: text("Page heading"),
         introduction: text("Introduction", true),
-        portfolioIntro: text("Sentence before the portfolio link", true),
+        portfolioIntro: text("Second introduction paragraph", true),
         portfolioNote: text("Portfolio note"),
         layout: fields.select({
           label: "Gallery layout",

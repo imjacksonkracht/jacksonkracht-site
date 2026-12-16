@@ -12,33 +12,41 @@ date: December 2026
 sortDate: 2026-12-05
 course: INR 4931, University of Florida
 pdf: /jackson-kracht-imf-central-bank-independence.pdf
-resources: []
+resources:
+  - label: Central bank independence dataset (Garriga)
+    href: https://sites.google.com/site/carogarriga/cbi-data-1
+  - label: IMF programs dataset (Stubbs)
+    href: https://doi.org/10.7910/DVN/V4V1BA
 description: >-
   An undergraduate research paper examining IMF program participation and
   central bank independence reforms in 183 countries from 2013 to 2023.
 ---
-## Research Question
+## Research question
 
-Previous research has found that IMF programs with conditions specifically related to central bank independence are associated with increases in independence. However, most IMF programs do not include these conditions.
+Previous research has found that IMF programs with conditions specifically related to central bank independence are associated with subsequent increases in independence. However, most IMF programs do not include these conditions.
 
-My research examines whether a similar relationship exists between IMF program participation more broadly and subsequent reforms to central bank independence.
+My research examines whether a similar relationship exists for IMF program participation more broadly.
 
-## Data & Methodology
+## Data and methodology
 
-Using Ana Carolina Garriga's dataset on central bank independence and Thomas Stubbs's dataset of IMF programs, I constructed a dataset covering 183 countries from 2013 to 2023, totaling 2,013 country-year observations.
+I combined Ana Carolina Garriga's dataset on the legal independence of central banks with Thomas Stubbs's dataset of IMF programs. The resulting dataset covers 183 countries from 2013 to 2023, totaling 2,013 country-year observations.
 
 I estimated five linear probability models to examine whether participation in an IMF program was associated with an increased likelihood of central bank independence reform in the following year.
 
 ## Findings
 
-Countries that participated in IMF programs were more likely to enact reforms increasing central bank independence. In my primary model, prior IMF participation was associated with a 1.19 percentage-point increase in the probability of reform. However, this relationship was not statistically significant.
+Of the 2,013 country-year observations, only 32 included reforms increasing central bank independence. These reforms were more common among countries that had participated in an IMF program the previous year.
+
+In my primary model, prior IMF participation was associated with a 1.19 percentage-point increase in the estimated probability of reform. However, none of the five models produced a statistically significant association at the 5% level.
 
 <ResearchTable caption="Positive central bank independence reforms by prior-year IMF participation, 2013–2023" headings={{"first":"Prior-year IMF program","second":"Country-years","third":"Reforms","fourth":"Reform rate"}} rows={[{"first":"No","second":"1,513","third":"21","fourth":"1.39%"},{"first":"Yes","second":"500","third":"11","fourth":"2.20%"},{"first":"All","second":"2,013","third":"32","fourth":"1.59%"}]} />
 
-I also found that countries with higher existing levels of central bank independence were significantly less likely to enact further reforms increasing their independence.
+I also found that countries with higher existing levels of central bank independence were significantly less likely to enact further reforms.
 
 ## Implications
 
-While my findings do not establish a statistically significant relationship between IMF participation and central bank independence, they highlight the importance of distinguishing between general IMF participation and programs with targeted conditions.
+My findings do not establish that general IMF participation increases central bank independence. They also do not contradict previous research on programs containing conditions specifically related to central banks.
 
-The relatively small number of reforms observed and the economic circumstances surrounding IMF participation also limit the conclusions that can be drawn. Further research could examine whether specific forms of IMF conditionality are more effective in encouraging institutional reform.
+The small number of reforms limits the statistical power of the study, and countries are not randomly assigned to IMF programs. The study also measures legal independence rather than independence in practice.
+
+Further research could examine whether targeted IMF conditions are associated with different reform outcomes.

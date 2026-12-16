@@ -46,7 +46,7 @@ Open **Pages → About** to revise the heading and article. Edit Education and I
 
 ### Photography
 
-Open **Pages → Photography**. Edit the introduction, portfolio sentence and note. Under **Photographs**, open a caption to change the file, caption or alt text. Add a row for a new image and leave the generated **Photo ID** unchanged. Drag the handles to reorder or remove a row to take a photo out of the gallery. Save and check the file changes in GitHub Desktop.
+Open **Pages → Photography**. Edit the two introduction paragraphs and the portfolio note. The full portfolio link below the gallery uses the Photos by Jackson URL from Site Settings. Under **Photographs**, open a caption to change the file, caption or alt text. Add a row for a new image and leave the generated **Photo ID** unchanged. Drag the handles to reorder or remove a row to take a photo out of the gallery. Save and check the file changes in GitHub Desktop.
 
 **Editorial** starts with a full-width image, then a pair and a tall photo beside two stacked images. Put a vertical photo fourth for this layout. **Pairs** uses equal columns. **Single column** stacks the gallery. All layouts read in list order on phones. Check `/photography/` after reordering.
 
