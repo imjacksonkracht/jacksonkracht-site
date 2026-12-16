@@ -4,54 +4,55 @@ dek: >-
   A customizable real estate closing cost calculator built for Florida law
   firms.
 summary: >-
-  A real estate closing cost calculator developed for Florida law firms,
-  currently live on Kracht Law Firm's website and available as a public demo.
+  A customizable real estate closing cost calculator for Florida law firms,
+  currently live on Kracht Law Firm's website.
 description: >-
-  A customizable Florida real estate closing cost calculator for law firms,
-  featuring itemized estimates, firm-specific settings, and automated testing.
-category: Legal Technology
-years: 2025 – Present
+  A Florida real estate closing cost calculator with itemized estimates, custom
+  branding, and firm-specific settings.
+category: Legal technology
+years: 2025 – present
 role: >-
-  Creator – product design, requirements, technical architecture, testing, and
-  release management.
+  Creator – product design, technical architecture, and development
+  management. AI-assisted implementation.
 builtWith: TypeScript, React, Cloudflare Workers
 links:
-  - label: Public Demo
+  - label: Public demo
     href: https://demo.lexsheet.app/
-  - label: Live Implementation
+  - label: Kracht Law Firm calculator
     href: https://krachtlawfirm.com/closing-cost-calculator
 status: production
 order: 1
 ---
 ## Background
 
-While working at my family's law firm, I noticed how frequently clients asked about the cost of closing on a property. Between documentary stamp taxes, title insurance, recording fees, and attorney's fees, it wasn't always a straightforward question to answer.\
-\
-I wanted to give clients a better understanding of these expenses before they contacted the firm. What started as a calculator for our website eventually became LexSheet, a product designed to be used by other Florida law firms.
+While working at my family's law firm, I noticed how frequently clients asked about the cost of closing on a property. Between documentary stamp taxes, title insurance, recording fees, and attorney's fees, it wasn't always a straightforward question to answer.
 
-## The Rebuild
+I developed a calculator to give clients an itemized estimate before they contacted the firm. I later began working on a version that other Florida law firms could use on their own websites.
 
-After launching the original calculator in late 2025, I began rebuilding LexSheet in August 2026 with the goal of making it available to other law firms. The rebuild introduced a dedicated calculation engine, a firm management portal, and an administrative dashboard.\
-\
-My biggest priority was ensuring that the calculator continued to produce accurate and consistent estimates. I used the original calculator's results from 1,392 transaction scenarios as a baseline, comparing individual closing costs down to the cent. I also tested 14 deliberately introduced configuration errors to make sure the automated tests could identify them.
+## The rebuild
 
-## Improving Accuracy
+After launching the original calculator in late 2025, I began rebuilding LexSheet in August 2026 to support multiple law firms.
+
+The rebuild introduced a separate calculation engine, a portal where firms can manage their settings, and an administrative dashboard.
+
+During development, I compared the rebuilt calculator's estimates with those of the original calculator and reviewed how it handled Florida's tax and title insurance rates.
+
+## Improving accuracy
 
 While reviewing the original calculator, I discovered that it did not account for Florida's title insurance reissue rate, a reduced premium that may apply to previously insured properties.
 
-In one qualifying scenario involving a $550,000 sale and an existing $300,000 owner's policy, the original calculator estimated a title insurance premium of $2,825. Under the applicable reissue rate, that premium should have been $2,180, a difference of $645.
+In one qualifying scenario involving a $550,000 sale and an existing $300,000 owner's policy, the original calculator estimated a premium of $2,825. Accounting for the reissue rate brought that estimate to $2,180, a difference of $645.
 
-The rebuilt calculator accounts for the reissue rate using Florida's published title insurance rate schedule.
+## Product features
 
-## Product Features
+Law firms can embed LexSheet directly on their websites with their own branding, contact information, and fees. State tax and title insurance rates are maintained centrally.
 
-* **Custom branding:** Law firms can embed LexSheet directly on their websites with their own branding and contact information.
-* **Firm management portal:** Firms can manage their own fees and settings, while state tax and title insurance rates are maintained centrally. Changes to firm settings are logged.
-* **Server-side calculations:** Estimates are recalculated on the server rather than relying on totals submitted by the browser.
-* **Accessibility:** Built-in color contrast checks and screen reader-compatible form error messages help make the calculator more accessible.
+The calculator provides an itemized breakdown of estimated buyer and seller closing costs, along with estimated seller proceeds.
 
 <ProjectImage image="/src/assets/work/lexsheet/closing-calculator-klf-d6f865fc.png" alt="The Kracht Law Firm website's Closing Cost Calculator page, with the LexSheet calculator embedded under the firm's own name and phone number." caption="LexSheet embedded on Kracht Law Firm’s website." size="column" />
 
-## Learn More
+## Current status
 
-If you want to learn more about LexSheet, contact me by emailing [jackson@lexsheet.app](mailto:jackson@lexsheet.app).
+LexSheet is live on Kracht Law Firm's website and available as a public demo for other Florida law firms.
+
+If you're interested in learning more about LexSheet, you can contact me at [jackson@lexsheet.app](mailto:jackson@lexsheet.app).

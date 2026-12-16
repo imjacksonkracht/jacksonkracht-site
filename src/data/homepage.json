@@ -1,30 +1,30 @@
 {
   "headline": "Jackson Kracht",
-  "introduction": "I’m a political science student at the University of Florida with interests in law, public policy, and technology. Outside of class, I spend much of my time working with student organizations, building software projects, and doing photography.",
+  "introduction": "I’m a political science student at the University of Florida with interests in law, public policy, and technology. Outside of class, I spend much of my time working with student organizations, developing my own projects, and taking photos.",
   "portrait": "/src/assets/home/portrait.jpg",
   "alt": "Jackson Kracht smiling outdoors in a blue suit, light blue shirt, and red striped tie, with a modern building and a palm trunk softly out of focus behind him.",
-  "sectionTitle": "Selected Work",
+  "sectionTitle": "Selected work & research",
   "selected": [
     {
       "entry": {
         "discriminant": "projects",
         "value": "lexsheet"
       },
-      "description": "A calculator I designed to help clients at my family’s law firm estimate closing costs in Florida."
+      "description": "A Florida real estate closing cost calculator I originally developed for my family’s law firm."
     },
     {
       "entry": {
         "discriminant": "writing",
         "value": "imf-central-bank-independence"
       },
-      "description": "I studied the relationship between IMF lending and central bank independence in 183 countries from 2013 to 2023."
+      "description": "My research on IMF participation and central bank independence across 183 countries from 2013 to 2023."
     },
     {
       "entry": {
         "discriminant": "projects",
         "value": "kracht-law-firm"
       },
-      "description": "Two websites I worked on for my family’s law firm, including a plain-language guide to Florida probate."
+      "description": "Two websites I developed for my family’s law firm, including a resource dedicated to explaining Florida probate law."
     }
   ]
 }
