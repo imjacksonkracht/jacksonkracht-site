@@ -1,29 +1,32 @@
 ---
 import { Picture } from "astro:assets";
 import Base from "../layouts/Base.astro";
-import headshot from "../assets/jackson-kracht-headshot.jpg";
-import { selectedWork } from "../data/site";
+import { getEntry } from "astro:content";
+import { pageImage } from "../data/page-image";
+import home from "../data/homepage.json";
+
+const headshot = await pageImage(home.portrait);
+const sectionIntro = "sectionIntro" in home ? home.sectionIntro : "";
+type Selection = { entry: { discriminant: string; value: string }; description?: string };
+const selections: Selection[] = "selected" in home ? home.selected : [];
+const selectedWork = await Promise.all(selections.map(async ({ entry, description }) => {
+  const project = entry.discriminant === "projects";
+  const item = project ? await getEntry("work", entry.value) : await getEntry("writing", entry.value);
+  if (!item) throw new Error(`Missing homepage selection: ${entry.value}`);
+  return {
+    title: item.data.title,
+    description: description || item.data.summary,
+    href: project ? `/work/${item.id}/` : item.data.status === "complete" ? `/writing/${item.id}/` : "/writing/",
+  };
+}));
 ---
 
 <Base>
   <!-- Hero ---------------------------------------------------------------->
   <section class="hero wrap" aria-labelledby="hero-heading">
-    <div class="hero__text">
-      <p class="hero__identity">
-        <span class="hero__name">Jackson Kracht</span><span class="hero__dot" aria-hidden="true">·</span>Political Science, University of Florida
-      </p>
-      <h1 id="hero-heading" class="hero__headline">Hi, I’m Jackson.</h1>
-      <p class="hero__intro">
-        I’m a political science student at the University of Florida with interests in law,
-        public policy, and technology. Outside of class, I spend much of my time working with
-        student organizations, building software projects, and doing photography.
-      </p>
-      <p class="hero__intro">
-        I put this website together to share some of my work, research, and other projects.
-      </p>
-      <p class="hero__more">
-        <a href="#selected-work">Read about my work</a>
-      </p>
+    <div>
+      <h1 id="hero-heading" class="hero__headline">{home.headline}</h1>
+      <p class="hero__intro">{home.introduction}</p>
     </div>
 
     <figure class="hero__portrait">
@@ -32,7 +35,7 @@ import { selectedWork } from "../data/site";
         formats={["avif", "webp"]}
         widths={[480, 720, 960, 1350]}
         sizes="(min-width: 60rem) 26rem, (min-width: 40rem) 24rem, 100vw"
-        alt="Jackson Kracht smiling outdoors in a blue suit, light blue shirt, and red striped tie, with a modern building and a palm trunk softly out of focus behind him."
+        alt={home.alt}
         loading="eager"
         fetchpriority="high"
       />
@@ -41,140 +44,42 @@ import { selectedWork } from "../data/site";
 
   <!-- Selected work ------------------------------------------------------->
   <section id="selected-work" class="work wrap" aria-labelledby="work-heading">
-    <header class="section-head">
-      <h2 id="work-heading">Selected work</h2>
-    </header>
-
-    <ol class="work-index">
-      {
-        selectedWork.map((item, i) => (
-          <li class="work-item">
-            <p class="work-item__meta">
-              <span class="work-item__num" aria-hidden="true">
-                {String(i + 1).padStart(2, "0")}
-              </span>
-              <span class="work-item__metatext">
-                <span class="label work-item__category">{item.category}</span>
-                <span class="work-item__date">{item.date}</span>
-              </span>
-            </p>
-            <div class="work-item__body">
-              <h3 class="work-item__title">
-                <a href={item.href}>{item.title}</a>
-              </h3>
-              <p class="work-item__desc">{item.description}</p>
-            </div>
-          </li>
-        ))
-      }
-    </ol>
-
-    <p class="work__all">
-      <a href="/work/">All projects</a>
-      <span class="work__sep" aria-hidden="true">/</span>
-      <a href="/writing/">All writing</a>
-    </p>
-  </section>
-
-  <!-- Context ------------------------------------------------------------->
-  <section class="context wrap" aria-labelledby="context-heading">
-    <header class="section-head">
-      <h2 id="context-heading">Currently</h2>
-    </header>
-
-    <div class="context__grid">
-      <div class="context__col">
-        <h3 class="label context__label">Study and research</h3>
-        <ul class="context__list">
-          <li>
-            I’m majoring in Political Science and minoring in Public Service at UF. I expect to
-            graduate in Spring 2029.
-          </li>
-          <li>
-            I’m working on <span class="context__em">The Independent Ballot</span>, an
-            independent research project on digital election accessibility in Florida.
-          </li>
-        </ul>
-      </div>
-
-      <div class="context__col">
-        <h3 class="label context__label">Work and involvement</h3>
-        <ul class="context__list">
-          <li>
-            On campus, I’m involved with Student Government Productions, Florida Cicerones, and
-            Common Ground FL.
-          </li>
-          <li>
-            My previous work includes legal assistance at my family’s law firm and a summer
-            internship in legal recruitment in London.
-          </li>
-        </ul>
-      </div>
-
-      <div class="context__col">
-        <h3 class="label context__label">Photography</h3>
-        <p class="context__para">
-          I primarily photograph concerts, campus events, and portraits. You can find my full
-          photography portfolio at{" "}
-          <a href="https://photosbyjackson.org/">photosbyjackson.org</a>.
-        </p>
-      </div>
+    <h2 id="work-heading">{home.sectionTitle}</h2>
+    <div>
+      {sectionIntro && <p class="section-intro">{sectionIntro}</p>}
+      {selectedWork.length > 0 && <ul class="work-index">
+        {
+          selectedWork.map((item) => (
+            <li>
+              <h3><a class="title-link" href={item.href}>{item.title}</a></h3>
+              <p>{item.description}</p>
+            </li>
+          ))
+        }
+      </ul>}
+      <nav class="work__all" aria-label="Explore more">
+        <a href="/work/">All projects</a>
+        <a href="/writing/">Writing</a>
+        <a href="/photography/">Photography</a>
+      </nav>
     </div>
   </section>
 </Base>
 
 <style>
-  /* --- Hero -------------------------------------------------------------- */
-  /* The text block's children join the hero grid directly, so the portrait
-     can start on the headline's row: its top lines up with the headline, not
-     with the small identity line above it. The last row absorbs any extra
-     height from the portrait, so the text keeps its own spacing. */
   .hero {
     display: grid;
-    grid-template-columns: minmax(0, 1.72fr) minmax(0, 1fr); /* ≈ 63 / 37 */
-    grid-template-rows: auto auto auto auto 1fr;
+    grid-template-columns: minmax(0, 1.72fr) minmax(0, 1fr);
     column-gap: clamp(2.5rem, 1rem + 5vw, 6rem);
     align-items: start;
-    padding-block: var(--space-2xl) var(--space-2xl);
-  }
-
-  .hero__text {
-    display: contents;
-  }
-
-  .hero__text > * {
-    grid-column: 1;
-  }
-
-  .hero__identity {
-    font-size: var(--step--1);
-    letter-spacing: 0.02em;
-    color: var(--ink-subtle);
-    margin-bottom: var(--space-l);
-  }
-
-  .hero__name {
-    color: var(--ink);
-    font-weight: 500;
-  }
-
-  .hero__dot {
-    margin-inline: 0.55em;
+    padding-block: var(--space-2xl);
   }
 
   .hero__headline {
-    font-size: var(--step-hero);
+    font-size: clamp(2.5rem, 0.5rem + 5.25vw, 4.625rem);
     font-variation-settings: "opsz" 72;
-    line-height: 1.03;
+    line-height: 1.04;
     letter-spacing: -0.022em;
-    max-width: 15ch;
-  }
-
-  .hero__headline em {
-    display: block;
-    margin-top: 0.08em;
-    font-style: italic;
-    color: var(--accent);
   }
 
   .hero__intro {
@@ -185,30 +90,7 @@ import { selectedWork } from "../data/site";
     color: var(--ink-muted);
   }
 
-  .hero__intro + .hero__intro {
-    margin-top: var(--space-s);
-  }
-
-  .hero__more {
-    margin-top: var(--space-l);
-    font-size: var(--step-0);
-  }
-
-  .hero__more a {
-    color: var(--accent);
-    text-decoration-color: color-mix(in srgb, var(--accent) 45%, transparent);
-  }
-
-  .hero__more a::after {
-    content: " ↓";
-    text-decoration: none;
-    display: inline-block;
-    margin-left: 0.15em;
-  }
-
   .hero__portrait {
-    grid-column: 2;
-    grid-row: 2 / -1;
     margin: 0;
     justify-self: end;
     width: 100%;
@@ -222,203 +104,72 @@ import { selectedWork } from "../data/site";
     background: #eeeeec;
   }
 
-  /* --- Section heads ----------------------------------------------------- */
-  .section-head {
-    display: flex;
-    flex-wrap: wrap;
+  .work {
+    display: grid;
+    grid-template-columns: 28% minmax(0, 1fr);
     align-items: baseline;
-    justify-content: space-between;
-    gap: var(--space-xs) var(--space-l);
-    padding-bottom: var(--space-m);
-    border-bottom: var(--rule-width) solid var(--ink);
+    gap: var(--space-l);
   }
 
-  .section-head h2 {
+  .work h2 {
     font-size: var(--step-3);
     font-variation-settings: "opsz" 48;
   }
 
-  .section-head__note {
-    font-size: var(--step--1);
-    color: var(--ink-subtle);
-  }
-
-  /* --- Selected work index ---------------------------------------------- */
-  .work {
-    padding-top: var(--space-xl);
+  .section-intro {
+    max-width: var(--measure);
+    margin-bottom: var(--space-l);
+    color: var(--ink-muted);
   }
 
   .work-index {
     list-style: none;
   }
 
-  .work-item {
-    display: grid;
-    grid-template-columns: 15rem minmax(0, 1fr);
-    column-gap: var(--space-l);
-    padding-block: var(--space-l) calc(var(--space-l) + 0.25rem);
-    border-bottom: var(--rule-width) solid var(--rule);
+  .work-index li + li {
+    margin-top: var(--space-l);
   }
 
-  .work-item__meta {
-    display: flex;
-    align-items: baseline;
-    gap: var(--space-s);
-    padding-top: 0.55rem;
-  }
-
-  .work-item__num {
-    font-family: var(--font-serif);
-    font-size: 0.9375rem;
-    font-variant-numeric: lining-nums tabular-nums;
-    color: var(--ink-subtle);
-  }
-
-  .work-item__category {
-    color: var(--accent);
-  }
-
-  .work-item__title {
+  .work-index h3 {
     font-size: var(--step-2);
     font-variation-settings: "opsz" 36;
     line-height: 1.2;
   }
 
-  .work-item__title a {
-    text-decoration: none;
-  }
-
-  .work-item__title a:hover {
-    text-decoration: underline;
-    text-decoration-thickness: 1px;
-  }
-
-  .work-item__desc {
+  .work-index p {
     margin-top: var(--space-xs);
     max-width: var(--measure);
     color: var(--ink-muted);
   }
 
-  .work-item__metatext {
-    display: flex;
-    flex-direction: column;
-    gap: 0.15rem;
-  }
-
-  .work-item__date {
-    font-size: var(--step--1);
-    font-variant-numeric: tabular-nums;
-    color: var(--ink-subtle);
-  }
-
   .work__all {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs) var(--space-m);
     margin-top: var(--space-l);
-    font-size: var(--step--1);
-    color: var(--ink-muted);
-  }
-
-  .work__sep {
-    margin-inline: 0.6em;
-    color: var(--rule);
-  }
-
-  /* --- Context ------------------------------------------------------------ */
-  .context {
-    padding-top: var(--space-3xl);
-  }
-
-  .context__grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: var(--space-l) clamp(2rem, 1rem + 3vw, 4rem);
-    padding-top: var(--space-l);
-  }
-
-  .context__label {
-    margin-bottom: var(--space-s);
-    font-family: var(--font-sans);
-    line-height: 1.4;
-    letter-spacing: 0.06em;
-  }
-
-  .context__list {
-    list-style: none;
-  }
-
-  .context__list li + li {
-    margin-top: var(--space-s);
-    padding-top: var(--space-s);
-    border-top: var(--rule-width) solid var(--rule);
-  }
-
-  .context__list,
-  .context__para {
-    font-size: 0.9688rem;
-    color: var(--ink-muted);
-  }
-
-  .context__em {
-    color: var(--ink);
-    font-style: italic;
-    font-family: var(--font-serif);
-    font-size: 1.0625em;
-  }
-
-  /* --- Responsive --------------------------------------------------------- */
-  @media (max-width: 60rem) {
-    .work-item {
-      grid-template-columns: 11rem minmax(0, 1fr);
-    }
-    .context__grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
+    color: var(--accent);
+    font-size: 0.9375rem;
   }
 
   @media (max-width: 47.99rem) {
-    .hero {
+    .hero,
+    .work {
       grid-template-columns: minmax(0, 1fr);
-      grid-template-rows: none;
-      padding-top: var(--space-xl);
+      gap: var(--space-l);
     }
 
-    .hero__portrait {
-      grid-column: 1;
-      grid-row: auto;
-      margin-top: var(--space-xl);
+    .hero {
+      padding-block: var(--space-xl) var(--space-2xl);
     }
 
-    .hero__name {
-      display: block;
-      margin-bottom: 0.15rem;
-    }
-
-    .hero__dot {
-      display: none;
+    .hero__headline {
+      max-width: 18ch;
+      font-size: clamp(2rem, 10.25vw, 3.25rem);
     }
 
     .hero__portrait {
       justify-self: start;
       max-width: 28rem;
-    }
-
-    .work-item {
-      grid-template-columns: minmax(0, 1fr);
-      row-gap: var(--space-xs);
-    }
-
-    .work-item__meta {
-      padding-top: 0;
-    }
-
-    .work-item__metatext {
-      flex-direction: row;
-      flex-wrap: wrap;
-      align-items: baseline;
-      gap: 0 var(--space-s);
-    }
-
-    .context__grid {
-      grid-template-columns: minmax(0, 1fr);
     }
   }
 </style>

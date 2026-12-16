@@ -2,7 +2,7 @@
 import "../styles/global.css";
 import SiteHeader from "../components/SiteHeader.astro";
 import SiteFooter from "../components/SiteFooter.astro";
-import { indexable } from "../data/site";
+import { indexable, name, description as defaultDescription } from "../data/site";
 
 interface Props {
   title?: string;
@@ -11,10 +11,10 @@ interface Props {
 
 const {
   title,
-  description = "Jackson Kracht is a political science student at the University of Florida. Explore his research, technology projects, writing, and photography.",
+  description = defaultDescription,
 } = Astro.props;
 
-const fullTitle = title ? `${title} — Jackson Kracht` : "Jackson Kracht";
+const fullTitle = title ? `${title} — ${name}` : name;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
 

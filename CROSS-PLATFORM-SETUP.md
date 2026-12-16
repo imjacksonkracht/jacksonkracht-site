@@ -1,12 +1,14 @@
 # Working on the site from a Mac and a Windows PC
 
 GitHub keeps the two computers in sync: <https://github.com/imjacksonkracht/jacksonkracht-site>.
-The rule is simple: **pull before you start, push when you stop.**
+Use **dev** for work on both computers. Pull before editing and push reviewed
+commits to **dev** when ready to sync. See [CONTENT-EDITING.md](CONTENT-EDITING.md)
+for the local dashboard, preview and article conflict workflow.
 
 > **Every push to `main` deploys the live site.** The GitHub Actions workflow
 > (`.github/workflows/deploy.yml`) builds the site, runs `npm run verify`, and
-> publishes to jacksonkracht.com within a few minutes. Only push work you are happy
-> to see live. If verify fails in Actions, nothing is published and the previous
+> publishes to jacksonkracht.com within a few minutes. Changes to `main` require
+> explicit approval. If verify fails in Actions, nothing is published and the previous
 > version stays up. For unfinished work, see "Work in progress" below.
 
 ## 1. One-time setup on Windows
@@ -15,9 +17,8 @@ Install:
 
 1. **Git for Windows**: <https://git-scm.com/download/win>. The defaults are fine.
 2. **GitHub Desktop**: <https://desktop.github.com>. Sign in as `imjacksonkracht`.
-3. **Node.js 22 LTS** from <https://nodejs.org>, or any newer release. The repository
-   asks for Node 22.23.4 or later (`.nvmrc` and `engines` in `package.json`), and the
-   deploy workflow builds with Node 22. Check with `node -v` in a new terminal.
+3. **Node.js** from <https://nodejs.org>. Match `.nvmrc` (currently 26), which
+   the deploy workflow also reads. Check with `node -v` in a new terminal.
 4. **VS Code**: <https://code.visualstudio.com>. The "Astro" extension is optional
    but helpful.
 5. **Codex** and/or **Claude Code**, if you use them (see section 4).
@@ -32,7 +33,7 @@ Install:
 3. Choose a local path, for example `C:\Users\<you>\Projects\jacksonkracht-site`.
    Avoid OneDrive-synced folders such as Desktop or Documents if OneDrive is on:
    it fights with `node_modules`.
-4. Click **Clone**.
+4. Click **Clone** and choose **Current branch → dev**.
 
 ### Install dependencies
 
@@ -49,8 +50,12 @@ you mean to add or upgrade a dependency, and commit the lockfile change with it.
 
 ## 2. Run the site locally (both computers)
 
+In Windows PowerShell, use `npm.cmd` in place of `npm` if script execution
+is restricted. Choose one local server at a time.
+
 ```sh
 npm run dev       # live preview at http://localhost:4321, reloads as you edit
+npm run editor    # website plus local dashboard at /keystatic
 npm run build     # production build into dist/
 npm run verify    # static checks on dist/ (run after build)
 ```
@@ -78,7 +83,7 @@ you commit and push. Remember that a push to `main` goes live.
 
 ### Starting work (either computer)
 
-1. Open GitHub Desktop and choose the `jacksonkracht-site` repository.
+1. Open GitHub Desktop, choose `jacksonkracht-site` and verify **Current branch → dev**.
 2. Click **Fetch origin**, then **Pull origin** if it appears.
 3. If `package-lock.json` changed in what you pulled, run `npm ci` again.
 
@@ -89,11 +94,9 @@ From a terminal, the same thing is `git pull`.
 1. `npm run build` and `npm run verify`. Fix anything that fails.
 2. In GitHub Desktop, review the changed files. Make sure nothing from the "never
    commit" list below is included.
-3. Write a short summary and click **Commit to main**.
-4. Click **Push origin**. The live site updates a few minutes later. You can watch it
-   under the repository's **Actions** tab on GitHub.
-
-From a terminal: `git add -A`, `git commit -m "..."`, `git push`.
+3. Write a short summary and click **Commit to dev**.
+4. Click **Push origin** to sync dev. The repository is public. Only include
+   material suitable for public viewing.
 
 ### Back on the Mac
 
@@ -111,11 +114,9 @@ you can't, carry on, but expect to merge later. Keep the changes small.
 terminal, run `git stash`, `git pull`, `git stash pop`. If you would rather keep the
 work, commit it first and then pull.
 
-**Work in progress that shouldn't go live yet.** Commit it to a separate branch: in
-GitHub Desktop, **Branch → New branch**, for example `wip-photos`. Push that branch.
-Only `main` deploys. Pull the branch on the other computer to continue. When it's
-ready, merge it into `main` (**Branch → Merge into current branch** while on `main`)
-and push.
+**Work in progress.** Use dev for routine work. If you use a separate topic
+branch, bring reviewed changes back to dev. Keep confidential drafts outside
+the public repository. Publishing is a separate step requiring explicit approval.
 
 **A merge conflict.** This happens when both computers changed the same lines.
 GitHub Desktop lists the conflicted files.

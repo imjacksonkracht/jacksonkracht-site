@@ -6,8 +6,8 @@
 // every page has a title, description, canonical and Open Graph tags; one h1 and
 // no skipped heading levels; every <img> has alt text; the robots meta tag,
 // robots.txt and sitemap follow the launch switch in src/data/site.ts; no phone
-// number, student ID, local path or email address other than the approved UF
-// address appears in any built file or PDF. Extra patterns can be kept outside
+// number, student ID, local path or unapproved email address appears in any
+// built file or PDF. Extra patterns can be kept outside
 // the repository in private/check-patterns.json. If the private editorial file
 // is present locally, titles and descriptions are compared with it as well.
 //
@@ -21,6 +21,7 @@ import { execFileSync } from "node:child_process";
 import { inflateSync, constants as zlib } from "node:zlib";
 import { join, relative, extname, sep } from "node:path";
 import { fileURLToPath } from "node:url";
+import { parse as parseYaml } from "yaml";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 const dist = join(root, "dist");
@@ -31,8 +32,9 @@ const skip = (msg) => skipped.push(msg);
 
 const siteSource = readFileSync(join(root, "src/data/site.ts"), "utf8");
 const indexable = /export const indexable = true;/.test(siteSource);
-const approvedEmail = siteSource.match(/export const email = "([^"]+)"/)?.[1];
-if (approvedEmail !== "jkracht@ufl.edu") fail(`site email is ${approvedEmail}, expected jkracht@ufl.edu`);
+const settings = JSON.parse(readFileSync(join(root, "src/data/settings.json"), "utf8"));
+const approvedEmail = settings.email.trim().toLowerCase();
+if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(approvedEmail)) fail("Invalid site contact address");
 
 if (!existsSync(dist)) {
   console.error("dist/ not found. Run `npm run build` first.");
@@ -51,22 +53,37 @@ const rel = (f) => relative(dist, f).split(sep).join("/");
 const routeOf = (f) => "/" + rel(f).replace(/index\.html$/, "");
 
 // --- Routes ------------------------------------------------------------------
-const expectedRoutes = [
-  "/",
-  "/about/",
-  "/work/",
-  "/work/lexsheet/",
-  "/work/kracht-law-firm/",
-  "/work/ledger/",
-  "/work/winter-park-chamber-archive/",
-  "/writing/",
-  "/writing/imf-central-bank-independence/",
-  "/writing/human-achievement-and-ai/",
-  "/photography/",
-];
+// Protect established slugs independently of the build. A writing entry in
+// progress belongs on the index only, even if its MDX contains draft text.
+const expectedRoutes = ["/", "/about/", "/work/", "/writing/", "/photography/"];
+const established = {
+  work: ["lexsheet", "kracht-law-firm", "personal-os", "chamber-archive"],
+  writing: ["imf-central-bank-independence", "human-achievement-and-ai", "independent-ballot"],
+};
+for (const [section, required] of Object.entries(established)) {
+  const dir = join(root, "src/content", section);
+  const slugs = readdirSync(dir).filter((slug) => existsSync(join(dir, slug, "index.mdx")));
+  for (const slug of required) if (!slugs.includes(slug)) fail(`missing original entry: ${section}/${slug}`);
+  for (const slug of slugs) {
+    if (section === "writing") {
+      const mdx = readFileSync(join(dir, slug, "index.mdx"), "utf8");
+      const header = /^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/.exec(mdx);
+      const status = header && parseYaml(header[1]).status;
+      if (status === "in-progress") continue;
+      if (status !== "complete") fail(`missing publication status: ${slug}`);
+    }
+    expectedRoutes.push(`/${section}/${slug}/`);
+  }
+}
+// GitHub Pages serves Astro's static redirects outside the canonical sitemap.
+const redirects = new Map([
+  ["/work/ledger/", "/work/personal-os/"],
+  ["/work/winter-park-chamber-archive/", "/work/chamber-archive/"],
+]);
 const routes = htmlFiles.map(routeOf).sort();
+for (const route of redirects.keys()) if (!routes.includes(route)) fail(`missing redirect ${route}`);
 for (const r of expectedRoutes) if (!routes.includes(r)) fail(`missing route ${r}`);
-for (const r of routes) if (!expectedRoutes.includes(r)) fail(`unexpected route ${r}`);
+for (const r of routes) if (!expectedRoutes.includes(r) && !redirects.has(r)) fail(`unexpected route ${r}`);
 
 // --- Per-page checks -----------------------------------------------------------
 const attr = (tag, name) => tag.match(new RegExp(`\\s${name}="([^"]*)"`))?.[1];
@@ -82,6 +99,16 @@ const pageMeta = {};
 for (const f of htmlFiles) {
   const route = routeOf(f);
   const html = readFileSync(f, "utf8");
+  if (/<script\b|<astro-island\b|(?:href|src)="\/(?:api\/)?keystatic\b/i.test(html))
+    fail(`${route}: unexpected script, island or editor link`);
+  const target = redirects.get(route);
+  if (target) {
+    if (!routes.includes(target) || !html.includes(`http-equiv="refresh" content="0;url=${target}"`) ||
+        !html.includes(`rel="canonical" href="https://jacksonkracht.com${target}"`) ||
+        !html.includes('name="robots" content="noindex"') || !html.includes(`<a href="${target}">`))
+      fail(`${route}: invalid redirect to ${target}`);
+    continue;
+  }
   const title = decode(html.match(/<title>([^<]*)<\/title>/)?.[1] ?? "");
   const desc = decode(html.match(/<meta name="description" content="([^"]*)"/)?.[1] ?? "");
   pageMeta[route] = { title, desc };
@@ -144,6 +171,7 @@ if (JSON.stringify(sitemapRoutes) !== JSON.stringify([...expectedRoutes].sort())
 // --- Files that must not ship ------------------------------------------------
 for (const f of files) {
   const name = rel(f);
+  if (/^(?:api\/)?keystatic(?:[./]|$)/i.test(name)) fail(`editor route in build: ${name}`);
   if (/^docs\/|review\/|private\/|\.mdx?$|EDITORIAL|HANDOFF/i.test(name)) fail(`private file in build: ${name}`);
 }
 const pdfs = files.filter((f) => extname(f) === ".pdf").map(rel).sort();
@@ -178,8 +206,12 @@ const scan = (name, text, visible) => {
     const m = text.match(re);
     if (m) fail(`${name}: ${label}: “${m[0]}”`);
   }
-  for (const m of text.matchAll(emailRe))
-    if (m[0].toLowerCase() !== approvedEmail && !/@\d+x\./.test(m[0])) fail(`${name}: unapproved email address “${m[0]}”`);
+  for (const m of text.matchAll(emailRe)) {
+    const address = m[0].toLowerCase();
+    if (name === "work/lexsheet/index.html" && address === "jackson@lexsheet.app") continue;
+    if (name === "jackson-kracht-resume.pdf" && address === "jkracht@ufl.edu") continue;
+    if (address !== approvedEmail && !/@\d+x\./.test(address)) fail(`${name}: unapproved email address “${m[0]}”`);
+  }
   // Eight-digit runs in visible text could be a UF student ID.
   const id = visible.match(/(?<![\d,.$])\b\d{8}\b(?![\d,])/);
   if (id) fail(`${name}: eight-digit number (possible student ID): “${id[0]}”`);

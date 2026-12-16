@@ -1,0 +1,8 @@
+---
+import { contacts, email } from "../data/site";
+
+interface Props { kind: keyof typeof contacts }
+const { kind } = Astro.props;
+const link = contacts[kind];
+---
+<a href={link.href}>{kind === "email" ? email : kind === "resume" ? "résumé" : link.label}</a>

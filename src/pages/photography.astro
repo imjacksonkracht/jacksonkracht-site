@@ -1,110 +1,78 @@
 ---
 import { Image } from "astro:assets";
 import Base from "../layouts/Base.astro";
-import co2 from "../assets/photos/swamp-fest-co2-cannons-01-2560.avif";
-import silhouette from "../assets/photos/petty-theft-guitarist-silhouette-01-2560.avif";
-import guitar from "../assets/photos/live-from-the-lawn-guitar-detail-01-2048.avif";
-import stage from "../assets/photos/gator-jam-stage-01-2048.avif";
-import mascots from "../assets/photos/homecoming-parade-mascots-01-2048.avif";
-import grill from "../assets/photos/gator-grill-club-food-01-2048.avif";
+import { pageImage } from "../data/page-image";
+import { name, portfolio } from "../data/site";
+import page from "../data/photography.json";
 
-const portfolio = "https://photosbyjackson.org/";
+const domain = new URL(portfolio).hostname.replace(/^www\./, "");
+type Photograph = { image: string; alt: string; caption: string };
+const images: Photograph[] = "gallery" in page ? page.gallery : [];
+const gallery = await Promise.all(images.map(async (photo) => ({
+  ...photo, src: await pageImage(photo.image),
+})));
+
+// Preserve the original full, paired and stacked compositions. A partial row
+// falls back to a pair or a single photo, keeping every image in reading order.
+type Row = { style: "single" | "pair" | "stack"; photos: typeof gallery };
+const rows: Row[] = [];
+for (let i = 0; i < gallery.length;) {
+  const remaining = gallery.length - i;
+  const editorial = page.layout === "editorial";
+  const count = page.layout === "single" || (editorial && i === 0) || remaining === 1
+    ? 1 : editorial && i === 3 && remaining >= 3 ? 3 : 2;
+  rows.push({
+    style: count === 1 ? "single" : count === 2 ? "pair" : "stack",
+    photos: gallery.slice(i, i + count),
+  });
+  i += count;
+}
 ---
 
 <Base
   title="Photography"
-  description="Concert, campus event, and portrait photography by Jackson Kracht. Full portfolio at photosbyjackson.org."
+  description={`Concert, campus event, and portrait photography by ${name}. Full portfolio at ${domain}.`}
 >
   <div class="wrap">
     <header class="page-head">
       <p class="label page-head__kicker">Photography</p>
-      <h1 class="page-head__title">Concerts, campus events, and portraits</h1>
+      <h1 class="page-head__title">{page.heading}</h1>
       <div class="page-head__cols">
-        <p>
-          Photography is a big part of my involvement at UF. I primarily shoot concerts, campus
-          events, and portraits, much of it through my work with Student Government Productions
-          and Florida Cicerones. I also do graphic design for student organizations, including
-          work in Adobe Illustrator.
-        </p>
-        <p>
-          I’ve included a few of my favorite photos below. My full portfolio and event galleries
-          are available at <a href={portfolio}>photosbyjackson.org</a>.
-        </p>
+        <p>{page.introduction}</p>
+        <p>{page.portfolioIntro} <a href={portfolio}>{domain}</a>.</p>
       </div>
     </header>
 
     <div class="photos">
-      <figure class="photo photo--full">
-        <Image
-          src={co2}
-          alt="A concert stage at night. Jets of white CO2 vapor shoot diagonally across the frame above a crowd with raised hands, while the performer stands at the front of the stage."
-          widths={[800, 1280, 1800, 2560]}
-          sizes="(min-width: 76rem) 70rem, 100vw"
-          loading="eager"
-        />
-        <figcaption>Swamp Fest</figcaption>
-      </figure>
-
-      <div class="photos__row photos__row--a">
-        <figure class="photo">
-          <Image
-            src={silhouette}
-            alt="A guitarist and microphone stand in black silhouette against a bright orange and blue projected backdrop."
-            widths={[640, 1000, 1600]}
-            sizes="(min-width: 48rem) 42rem, 100vw"
-          />
-          <figcaption>Petty Theft</figcaption>
-        </figure>
-        <figure class="photo">
-          <Image
-            src={guitar}
-            alt="A close-up of a musician's hands on a white electric guitar, photographed outdoors in warm light."
-            widths={[480, 800, 1313]}
-            sizes="(min-width: 48rem) 26rem, 100vw"
-          />
-          <figcaption>Live From the Lawn</figcaption>
-        </figure>
-      </div>
-
-      <div class="photos__row photos__row--b">
-        <figure class="photo photo--tall">
-          <Image
-            src={stage}
-            alt="A tall view of a lit outdoor stage at night, with performers and crew on stage under red and green lights and metal truss."
-            widths={[480, 800, 1200]}
-            sizes="(min-width: 48rem) 24rem, 100vw"
-          />
-          <figcaption>Gator Jam</figcaption>
-        </figure>
-        <div class="photos__stack">
-          <figure class="photo">
-            <Image
-              src={mascots}
-              alt="UF mascots Albert and Alberta Gator, in orange and blue jerseys, wave from a parade float in front of a brick building."
-              widths={[640, 1000, 1600]}
-              sizes="(min-width: 48rem) 44rem, 100vw"
-            />
-            <figcaption>Homecoming Parade</figcaption>
-          </figure>
-          <figure class="photo">
-            <Image
-              src={grill}
-              alt="Gloved hands slice grilled steak on a wooden cutting board beside a tray of sausages."
-              widths={[640, 1000, 1600]}
-              sizes="(min-width: 48rem) 44rem, 100vw"
-            />
-            <figcaption>Gator Grill Club</figcaption>
-          </figure>
+      {rows.map(({ style, photos }, index) => (
+        <div class:list={["row", style, { even: page.layout === "pairs" }]}>
+          {photos.map(({ src, alt, caption }, position) => {
+            const full = style === "single";
+            const narrow = style === "stack" ? position === 0 : position === 1;
+            const widths = full ? [800, 1280, 1800, 2560] : narrow ? [480, 800, 1313] : [640, 1000, 1600];
+            return (
+              <figure class="photo">
+                <Image
+                  src={src}
+                  alt={alt}
+                  widths={widths}
+                  sizes={full ? "(min-width: 76rem) 70rem, 100vw" : `(min-width: 48rem) ${narrow && page.layout !== "pairs" ? 26 : 44}rem, 100vw`}
+                  loading={index === 0 && position === 0 ? "eager" : "lazy"}
+                />
+                <figcaption>{caption}</figcaption>
+              </figure>
+            );
+          })}
         </div>
-      </div>
+      ))}
     </div>
 
     <aside class="portfolio-link" aria-label="Full portfolio">
       <p class="label">Full portfolio</p>
       <p class="portfolio-link__line">
-        <a href={portfolio}>photosbyjackson.org</a>
+        <a href={portfolio}>{domain}</a>
       </p>
-      <p class="portfolio-link__note">Concerts, campus events, and portraits.</p>
+      <p class="portfolio-link__note">{page.portfolioNote}</p>
     </aside>
   </div>
 </Base>
@@ -150,8 +118,7 @@ const portfolio = "https://photosbyjackson.org/";
 
   .photo :global(img) {
     width: 100%;
-    height: 100%;
-    object-fit: cover;
+    height: auto;
   }
 
   .photo figcaption {
@@ -160,29 +127,18 @@ const portfolio = "https://photosbyjackson.org/";
     color: var(--ink-subtle);
   }
 
-  .photos__row {
+  .row {
     display: grid;
     gap: inherit;
     align-items: start;
+    grid-template-columns: minmax(0, 1fr);
   }
 
-  /* Landscape + portrait, matched heights via aspect ratios */
-  .photos__row--a {
-    grid-template-columns: minmax(0, 1.5fr) minmax(0, 0.667fr);
-  }
-
-  /* Tall stage photo beside two stacked landscapes */
-  .photos__row--b {
-    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.6fr);
-  }
-
-  .photos__stack {
-    display: grid;
-    gap: inherit;
-  }
-
-  .photo--tall :global(img) {
-    aspect-ratio: 2048 / 3641;
+  @media (min-width: 48rem) {
+    .pair { grid-template-columns: minmax(0, 1.5fr) minmax(0, 0.667fr); }
+    .pair.even { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .stack { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.6fr); }
+    .stack > :first-child { grid-row: span 2; }
   }
 
   /* --- Portfolio link --- */
@@ -219,13 +175,11 @@ const portfolio = "https://photosbyjackson.org/";
   }
 
   @media (max-width: 47.99rem) {
-    .page-head__cols,
-    .photos__row--a,
-    .photos__row--b {
+    .page-head__cols {
       grid-template-columns: minmax(0, 1fr);
     }
 
-    .photo--tall {
+    .stack > :first-child {
       max-width: 22rem;
     }
   }

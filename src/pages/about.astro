@@ -1,240 +1,59 @@
 ---
+import { getEntry, render } from "astro:content";
 import Base from "../layouts/Base.astro";
-import { contactLinks, email } from "../data/site";
+import { contacts } from "../data/site";
+import { components } from "../components/article";
+
+const page = await getEntry("pages", "about");
+if (!page) throw new Error("Missing About content");
+const { Content } = await render(page);
+const { heading, description, education, interests, contacts: links } = page.data;
 ---
 
-<Base
-  title="About"
-  description="Learn more about Jackson Kracht, a University of Florida political science student interested in law, public policy, accessibility, and technology."
->
-  <article class="about wrap">
-    <header class="page-head">
-      <p class="label page-head__kicker">About</p>
-      <h1 class="page-head__title">A little about me</h1>
+<Base title="About" description={description}>
+  <article class="wrap">
+    <header class="page-intro">
+      <h1>{heading}</h1>
     </header>
 
-    <div class="about__layout">
-      <aside class="about__aside" aria-label="At a glance">
+    <div class="reading-layout">
+      <div class="essay-body">
+        <Content components={components} />
+      </div>
+      <aside aria-label="At a glance">
         <dl class="facts">
           <div>
-            <dt class="label">Education</dt>
-            <dd>
-              University of Florida<br />
-              B.A. Political Science<br />
-              Minor in Public Service<br />
-              Expected Spring 2029
-            </dd>
+            <dt>Education</dt>
+            <dd>{education}</dd>
           </div>
           <div>
-            <dt class="label">Interests</dt>
-            <dd>Law, public policy, accessibility, public interest technology</dd>
+            <dt>Interests</dt>
+            <dd>{interests}</dd>
           </div>
-          <div>
-            <dt class="label">Contact</dt>
-            <dd>
-              <ul class="facts__links">
-                {
-                  contactLinks.map((link) => (
-                    <li>
-                      <a href={link.href}>{link.label}</a>
-                    </li>
-                  ))
-                }
-              </ul>
-            </dd>
-          </div>
+          {links.length > 0 && (
+            <div>
+              <dt>Contact</dt>
+              <dd>
+                <ul class="facts__links">
+                  {links.map((key) => <li><a href={contacts[key].href}>{contacts[key].label}</a></li>)}
+                </ul>
+              </dd>
+            </div>
+          )}
         </dl>
       </aside>
-
-      <div class="prose">
-        <p class="prose__lead">
-          I’m from Winter Park, Florida, and I’m majoring in Political Science with a minor in
-          Public Service at the University of Florida. I plan to attend law school after
-          graduating. I’ve spent the past few years working in legal offices, getting involved in
-          student organizations, and building technology projects, many of which came out of my
-          own work or experiences.
-        </p>
-
-        <h2>Law and technology</h2>
-        <p>
-          I worked as a legal assistant at Kracht Law Firm, my family’s real estate, business, and
-          probate practice in Winter Park, during the summers of 2024, 2025, and 2026. One of my
-          projects there was <a href="/work/lexsheet/">LexSheet</a>, a calculator designed to
-          help clients estimate the cost of a real estate closing. I later worked on the firm’s
-          new website and <a href="/work/kracht-law-firm/">A Florida Probate</a>, a site that
-          explains the probate process in Florida. I was responsible for the websites and their
-          development process; an attorney at the firm reviewed the legal content.
-        </p>
-        <p>
-          I’ve also developed several projects using AI coding tools, primarily Claude Code. Most
-          of the implementation is AI-assisted. My role is to determine what the software needs to
-          do, make the design and architecture decisions, review changes, and manage releases.
-        </p>
-        <p>
-          In summer 2026, I interned at a legal recruitment firm in London. The previous summer, I
-          interned at the Winter Park Chamber of Commerce and digitized decades of{" "}
-          <a href="/work/winter-park-chamber-archive/">leadership-program records</a>. The
-          Chamber still uses the spreadsheet today.
-        </p>
-
-        <h2>Accessibility</h2>
-        <p>
-          My grandfather has been blind since birth, and I grew up volunteering at Florida Council
-          of the Blind conventions. Accessibility has been an interest of mine for as long as I can
-          remember.
-        </p>
-        <p>
-          In summer 2024, I interned at the Lighthouse of Central Florida, where I taught blind and
-          visually impaired clients to use computers, including Microsoft Word, Outlook, and
-          PowerPoint, as well as introductory braille.
-        </p>
-        <p>
-          I also helped refurbish computers for families who couldn’t afford them through the
-          Aeras Foundation. These experiences have influenced my interest in accessible technology
-          and my current research on election information in Florida.
-        </p>
-
-        <h2>Research</h2>
-        <p>
-          Most of my academic work has been in political science. I recently completed a{" "}
-          <a href="/writing/imf-central-bank-independence/">paper examining IMF lending and central
-          bank independence</a>, and I’ve also written about{" "}
-          <a href="/writing/human-achievement-and-ai/">the value of human achievement in the age of
-          AI</a>.
-        </p>
-        <p>
-          I’m currently working on <em>The Independent Ballot</em>, an independent study examining
-          whether blind and visually impaired Floridians can access election information on county
-          election websites. The project is still in progress.
-        </p>
-
-        <h2>Campus involvement</h2>
-        <p>
-          At UF, I lead a seven-person photography team at Student Government Productions and work
-          in photography and design for Florida Cicerones, the university’s student ambassador
-          organization. My work with Cicerones has included taking headshots for about 50 members.
-        </p>
-        <p>
-          I’m also involved with Common Ground FL, where I help organize conversations on political
-          issues, and Gator Grill Club, where I help prepare meals for people experiencing
-          homelessness. More information about my involvement and previous work is available on my{" "}
-          <a href="/jackson-kracht-resume.pdf">résumé</a>.
-        </p>
-
-        <h2 id="contact">Contact</h2>
-        <p>
-          The best way to reach me is by email at <a href={`mailto:${email}`}>{email}</a>. You can
-          also find me on <a href="https://www.linkedin.com/in/jacksonkracht/">LinkedIn</a> or
-          download my <a href="/jackson-kracht-resume.pdf">résumé</a>.
-        </p>
-      </div>
     </div>
   </article>
 </Base>
 
 <style>
-  .page-head {
-    padding-block: var(--space-2xl) var(--space-xl);
-    border-bottom: var(--rule-width) solid var(--ink);
-  }
+  .facts dd { white-space: pre-line; }
 
-  .page-head__kicker {
-    margin-bottom: var(--space-m);
-    color: var(--accent);
-  }
-
-  .page-head__title {
-    max-width: 22ch;
-    font-size: clamp(2.125rem, 1.4rem + 2.8vw, 3.75rem);
-    font-variation-settings: "opsz" 72;
-    line-height: 1.06;
-    letter-spacing: -0.02em;
-  }
-
-  .about__layout {
-    display: grid;
-    grid-template-columns: 15rem minmax(0, 1fr);
-    column-gap: var(--space-l);
-    padding-top: var(--space-xl);
-  }
-
-  /* --- At a glance --- */
-  .facts {
-    margin: 0;
-    font-size: var(--step--1);
-    line-height: 1.55;
-    color: var(--ink-muted);
-  }
-
-  .facts > div + div {
-    margin-top: var(--space-m);
-    padding-top: var(--space-m);
-    border-top: var(--rule-width) solid var(--rule);
-  }
-
-  .facts dt {
-    margin-bottom: var(--space-2xs);
-  }
-
-  .facts dd {
-    margin: 0;
-  }
-
-  .facts__links {
-    list-style: none;
-  }
-
-  .facts__links li + li {
-    margin-top: 0.2rem;
-  }
-
-  /* --- Prose --- */
-  .prose {
-    max-width: var(--measure);
-  }
-
-  .prose__lead {
+  .essay-body > :global(p:first-child) {
     font-family: var(--font-serif);
     font-size: var(--step-2);
     font-variation-settings: "opsz" 28;
     line-height: 1.4;
     color: var(--ink);
-  }
-
-  .prose h2 {
-    margin-top: var(--space-xl);
-    margin-bottom: var(--space-s);
-    font-size: var(--step-2);
-    font-variation-settings: "opsz" 36;
-  }
-
-  .prose p {
-    color: #2e2e2e;
-  }
-
-  .prose p + p {
-    margin-top: var(--space-m);
-  }
-
-  .prose em {
-    font-family: var(--font-serif);
-    font-size: 1.06em;
-  }
-
-  .prose a {
-    text-decoration-color: color-mix(in srgb, var(--accent) 55%, transparent);
-  }
-
-  @media (max-width: 47.99rem) {
-    .about__layout {
-      grid-template-columns: minmax(0, 1fr);
-      row-gap: var(--space-xl);
-    }
-
-    .about__aside {
-      order: 2;
-      padding-top: var(--space-l);
-      border-top: var(--rule-width) solid var(--rule);
-    }
   }
 </style>

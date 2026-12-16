@@ -1,6 +1,8 @@
 ---
 import { getCollection } from "astro:content";
+import PublicationList from "../../components/PublicationList.astro";
 import Base from "../../layouts/Base.astro";
+import { name } from "../../data/site";
 
 const pieces = (await getCollection("writing")).sort(
   (a, b) => b.data.sortDate.valueOf() - a.data.sortDate.valueOf(),
@@ -9,134 +11,26 @@ const pieces = (await getCollection("writing")).sort(
 
 <Base
   title="Writing"
-  description="Selected research and essays by Jackson Kracht, including work on international institutions, artificial intelligence, and election accessibility."
+  description={`Selected research and essays by ${name}, including work on international institutions, artificial intelligence, and election accessibility.`}
 >
   <div class="wrap">
-    <header class="page-head">
-      <p class="label page-head__kicker">Writing</p>
-      <h1 class="page-head__title">Research and writing</h1>
-      <p class="page-head__intro">
-        A selection of papers I’ve written at UF, along with my current independent research.
-      </p>
+    <header class="page-intro">
+      <h1>Research and writing</h1>
+      <p>A selection of papers I’ve written at UF, along with my current independent research.</p>
     </header>
 
-    <ol class="pubs">
-      {
-        pieces.map((p) => {
-          const done = p.data.status === "complete";
-          return (
-            <li class="pub">
-              <p class="pub__date">{p.data.date}</p>
-              <div class="pub__body">
-                <p class="label pub__kind">{p.data.kind}</p>
-                <h2 class="pub__title">
-                  {done ? <a href={`/writing/${p.id}/`}>{p.data.title}</a> : p.data.title}
-                </h2>
-                <p class="pub__summary">{p.data.summary}</p>
-                {p.data.course && <p class="pub__course">{p.data.course}</p>}
-                {done && p.data.pdf && (
-                  <p class="pub__file">
-                    <a href={p.data.pdf}>Download research paper (PDF)</a>
-                  </p>
-                )}
-              </div>
-            </li>
-          );
-        })
-      }
-    </ol>
+    <PublicationList
+      entries={pieces.map(({ id, data }) => {
+        const complete = data.status === "complete";
+        return {
+          title: data.title,
+          summary: data.summary,
+          date: complete ? data.date : /in progress/i.test(data.kind) ? data.kind : `${data.kind} in progress`,
+          href: complete ? `/writing/${id}/` : undefined,
+          course: data.course,
+          pdf: complete ? data.pdf : undefined,
+        };
+      })}
+    />
   </div>
 </Base>
-
-<style>
-  .page-head {
-    padding-block: var(--space-2xl) var(--space-xl);
-    border-bottom: var(--rule-width) solid var(--ink);
-  }
-
-  .page-head__kicker {
-    margin-bottom: var(--space-m);
-    color: var(--accent);
-  }
-
-  .page-head__title {
-    font-size: clamp(2.125rem, 1.4rem + 2.8vw, 3.75rem);
-    font-variation-settings: "opsz" 72;
-    line-height: 1.06;
-    letter-spacing: -0.02em;
-  }
-
-  .page-head__intro {
-    margin-top: var(--space-l);
-    max-width: 38rem;
-    font-size: var(--step-1);
-    line-height: 1.55;
-    color: var(--ink-muted);
-  }
-
-  .pubs {
-    list-style: none;
-  }
-
-  .pub {
-    display: grid;
-    grid-template-columns: 15rem minmax(0, 1fr);
-    column-gap: var(--space-l);
-    padding-block: var(--space-xl);
-    border-bottom: var(--rule-width) solid var(--rule);
-  }
-
-  .pub__date {
-    padding-top: 0.2rem;
-    font-family: var(--font-serif);
-    font-size: 1.0625rem;
-    font-variant-numeric: lining-nums;
-    color: var(--ink-subtle);
-  }
-
-  .pub__kind {
-    margin-bottom: var(--space-xs);
-    color: var(--accent);
-  }
-
-  .pub__title {
-    font-size: var(--step-3);
-    font-variation-settings: "opsz" 60;
-    line-height: 1.1;
-    letter-spacing: -0.015em;
-    max-width: 24ch;
-  }
-
-  .pub__title a {
-    text-decoration: none;
-  }
-
-  .pub__title a:hover {
-    text-decoration: underline;
-    text-decoration-thickness: 1px;
-  }
-
-  .pub__summary {
-    margin-top: var(--space-s);
-    max-width: var(--measure);
-    color: var(--ink-muted);
-  }
-
-  .pub__course {
-    margin-top: var(--space-s);
-    font-size: var(--step--1);
-    color: var(--ink-subtle);
-  }
-
-  .pub__file {
-    margin-top: var(--space-2xs);
-    font-size: var(--step--1);
-  }
-
-  @media (max-width: 47.99rem) {
-    .pub {
-      grid-template-columns: minmax(0, 1fr);
-      row-gap: var(--space-xs);
-    }
-  }
-</style>
