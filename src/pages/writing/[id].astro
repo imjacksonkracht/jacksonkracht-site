@@ -1,5 +1,6 @@
 ---
 import { getCollection, render } from "astro:content";
+import { components } from "../../components/article";
 import Base from "../../layouts/Base.astro";
 import { email } from "../../data/site";
 
@@ -25,14 +26,14 @@ const d = piece.data;
 
     <div class="reading-layout">
       <div class="essay-body">
-        <Content />
+        <Content components={components} />
       </div>
 
       <aside aria-label="About this piece">
         <dl class="facts">
           <div>
             <dt>Type</dt>
-            <dd>{d.kind}, undergraduate coursework</dd>
+            <dd>{d.kind}{d.course && ", undergraduate coursework"}</dd>
           </div>
           {
             d.course && (
@@ -60,6 +61,16 @@ const d = piece.data;
               }
             </dd>
           </div>
+          {d.resources.length > 0 && (
+            <div>
+              <dt>References and resources</dt>
+              <dd>
+                <ul class="facts__links">
+                  {d.resources.map((link) => <li><a href={link.href}>{link.label}</a></li>)}
+                </ul>
+              </dd>
+            </div>
+          )}
         </dl>
       </aside>
     </div>

@@ -2,13 +2,14 @@
 import { getCollection } from "astro:content";
 import PublicationList from "../../components/PublicationList.astro";
 import Base from "../../layouts/Base.astro";
+import { name } from "../../data/site";
 
 const projects = (await getCollection("work")).sort((a, b) => a.data.order - b.data.order);
 ---
 
 <Base
   title="Work"
-  description="Selected legal technology, personal software, and archival projects by Jackson Kracht."
+  description={`Selected legal technology, personal software, and archival projects by ${name}.`}
 >
   <div class="wrap">
     <header class="page-intro">

@@ -396,36 +396,35 @@ hr {
 }
 
 /* ==========================================================================
-   Work case studies. Same reading column as the Writing pages, plus figures.
+   Shared article lists, quotations, and figures.
    Figures fill the text column exactly: same left and right edges as the
    paragraphs, no breakout into the metadata column.
    ========================================================================== */
-.essay-body--work::after {
+.essay-body::after {
   content: "";
   display: block;
   clear: both;
 }
 
-.essay-body--work > p + ul,
-.essay-body--work > p + ol,
-.essay-body--work > ul + p,
-.essay-body--work > ol + p,
-.essay-body--work > .fig + p,
-.essay-body--work > .fig--side + ul {
+.essay-body > p + ul,
+.essay-body > p + ol,
+.essay-body > ul + p,
+.essay-body > ol + p,
+.essay-body > .fig + p {
   margin-top: var(--space-m);
 }
 
-.essay-body--work > ul,
-.essay-body--work > ol {
+.essay-body > ul,
+.essay-body > ol {
   padding-left: 1.25rem;
   color: #2e2e2e;
 }
 
-.essay-body--work li + li {
+.essay-body li + li {
   margin-top: var(--space-xs);
 }
 
-.essay-body--work li::marker {
+.essay-body li::marker {
   color: var(--ink-subtle);
 }
 
@@ -434,21 +433,21 @@ hr {
 }
 
 /* --- Figures --- */
-.essay-body--work:has(.project-image) > :is(h2, h3, ul, ol) {
+.essay-body:has(.project-image) > :is(h2, h3, ul, ol) {
   clear: both;
 }
 
-.essay-body--work > h3 {
+.essay-body > h3 {
   margin-block: var(--space-l) var(--space-s);
   font-size: var(--step-1);
 }
 
-.essay-body--work > :is(.quotation, blockquote) {
+.essay-body > :is(.quotation, blockquote) {
   clear: both;
   margin: var(--space-l) 0;
 }
 
-.essay-body--work blockquote {
+.essay-body blockquote {
   margin: 0;
   font: italic var(--step-2)/1.4 var(--font-serif);
   white-space: pre-line;
@@ -461,7 +460,7 @@ hr {
   font-size: var(--step--1);
 }
 
-.essay-body--work code {
+.essay-body code {
   overflow-wrap: anywhere;
   font-size: 0.9em;
 }
@@ -486,22 +485,4 @@ hr {
   font-size: var(--step--1);
   line-height: 1.5;
   color: var(--ink-subtle);
-}
-
-/* Side: a narrow image floated right inside the text column */
-.essay-body--work > .fig--side {
-  float: right;
-  clear: right;
-  width: 15rem;
-  max-width: 40%;
-  margin: 0.4rem 0 var(--space-l) var(--space-l);
-}
-
-@media (max-width: 47.99rem) {
-  .essay-body--work > .fig--side {
-    float: none;
-    width: 72%;
-    max-width: 18rem;
-    margin: var(--space-l) 0;
-  }
 }

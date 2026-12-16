@@ -1,0 +1,39 @@
+{
+  "heading": "My Work",
+  "introduction": "Photography is a big part of my involvement at UF. I primarily shoot concerts, campus events, and portraits, much of it through my work with Student Government Productions and Florida Cicerones. I also do graphic design for student organizations, including work in Adobe Illustrator.",
+  "portfolioIntro": "I’ve included a few of my favorite photos below. My full portfolio and event galleries are available at",
+  "portfolioNote": "Concerts, campus events, and portraits.",
+  "layout": "editorial",
+  "gallery": [
+    {
+      "image": "/src/assets/photos/gallery/swamp-fest-co2-cannons-01-2560/image.avif",
+      "caption": "Swamp Fest",
+      "alt": "A concert stage at night. Jets of white CO2 vapor shoot diagonally across the frame above a crowd with raised hands, while the performer stands at the front of the stage.",
+      "key": "swamp-fest-co2-cannons-01-2560"
+    },
+    {
+      "image": "/src/assets/photos/gallery/petty-theft-guitarist-silhouette-01-2560/image.avif",
+      "caption": "Petty Theft",
+      "alt": "A guitarist and microphone stand in black silhouette against a bright orange and blue projected backdrop.",
+      "key": "petty-theft-guitarist-silhouette-01-2560"
+    },
+    {
+      "image": "/src/assets/photos/gallery/live-from-the-lawn-guitar-detail-01-2048/image.avif",
+      "caption": "Live From the Lawn",
+      "alt": "A close-up of a musician's hands on a white electric guitar, photographed outdoors in warm light.",
+      "key": "live-from-the-lawn-guitar-detail-01-2048"
+    },
+    {
+      "image": "/src/assets/photos/gallery/homecoming-parade-mascots-01-2048/image.avif",
+      "caption": "Homecoming Parade",
+      "alt": "UF mascots Albert and Alberta Gator, in orange and blue jerseys, wave from a parade float in front of a brick building.",
+      "key": "homecoming-parade-mascots-01-2048"
+    },
+    {
+      "image": "/src/assets/photos/gallery/gator-grill-club-food-01-2048/image.avif",
+      "caption": "Gator Grill Club",
+      "alt": "Gloved hands slice grilled steak on a wooden cutting board beside a tray of sausages.",
+      "key": "gator-grill-club-food-01-2048"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+---
+interface Row { first: string; second: string; third: string; fourth: string }
+interface Props { caption: string; headings: Row; rows: Row[] }
+const { caption, headings, rows } = Astro.props;
+const columns = ["first", "second", "third", "fourth"] as const;
+---
+<div class="table-wrap">
+  <table>
+    <caption>{caption}</caption>
+    <thead>
+      <tr>{columns.map((key) => <th scope="col">{headings[key]}</th>)}</tr>
+    </thead>
+    <tbody>
+      {rows.map((row) => (
+        <tr>
+          <th scope="row">{row.first}</th>
+          {columns.slice(1).map((key) => <td>{row[key]}</td>)}
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>

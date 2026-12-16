@@ -2,6 +2,7 @@
 import { getCollection } from "astro:content";
 import PublicationList from "../../components/PublicationList.astro";
 import Base from "../../layouts/Base.astro";
+import { name } from "../../data/site";
 
 const pieces = (await getCollection("writing")).sort(
   (a, b) => b.data.sortDate.valueOf() - a.data.sortDate.valueOf(),
@@ -10,7 +11,7 @@ const pieces = (await getCollection("writing")).sort(
 
 <Base
   title="Writing"
-  description="Selected research and essays by Jackson Kracht, including work on international institutions, artificial intelligence, and election accessibility."
+  description={`Selected research and essays by ${name}, including work on international institutions, artificial intelligence, and election accessibility.`}
 >
   <div class="wrap">
     <header class="page-intro">
@@ -24,7 +25,7 @@ const pieces = (await getCollection("writing")).sort(
         return {
           title: data.title,
           summary: data.summary,
-          date: complete ? data.date : data.kind,
+          date: complete ? data.date : /in progress/i.test(data.kind) ? data.kind : `${data.kind} in progress`,
           href: complete ? `/writing/${id}/` : undefined,
           course: data.course,
           pdf: complete ? data.pdf : undefined,

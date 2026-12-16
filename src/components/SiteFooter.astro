@@ -1,5 +1,5 @@
 ---
-import { contactLinks } from "../data/site";
+import { contactLinks, footerText } from "../data/site";
 const year = new Date().getFullYear();
 ---
 
@@ -7,7 +7,7 @@ const year = new Date().getFullYear();
   <div class="wrap">
     <hr />
     <div class="site-footer__inner">
-      <p class="site-footer__name">© {year} Jackson Kracht</p>
+      <p class="site-footer__name">© {year} {footerText}</p>
       {
         contactLinks.length > 0 && (
           <ul class="site-footer__links" aria-label="Contact and profiles">

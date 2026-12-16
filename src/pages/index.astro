@@ -1,20 +1,32 @@
 ---
 import { Picture } from "astro:assets";
 import Base from "../layouts/Base.astro";
-import headshot from "../assets/jackson-kracht-headshot.jpg";
-import { selectedWork } from "../data/site";
+import { getEntry } from "astro:content";
+import { pageImage } from "../data/page-image";
+import home from "../data/homepage.json";
+
+const headshot = await pageImage(home.portrait);
+const sectionIntro = "sectionIntro" in home ? home.sectionIntro : "";
+type Selection = { entry: { discriminant: string; value: string }; description?: string };
+const selections: Selection[] = "selected" in home ? home.selected : [];
+const selectedWork = await Promise.all(selections.map(async ({ entry, description }) => {
+  const project = entry.discriminant === "projects";
+  const item = project ? await getEntry("work", entry.value) : await getEntry("writing", entry.value);
+  if (!item) throw new Error(`Missing homepage selection: ${entry.value}`);
+  return {
+    title: item.data.title,
+    description: description || item.data.summary,
+    href: project ? `/work/${item.id}/` : item.data.status === "complete" ? `/writing/${item.id}/` : "/writing/",
+  };
+}));
 ---
 
 <Base>
   <!-- Hero ---------------------------------------------------------------->
   <section class="hero wrap" aria-labelledby="hero-heading">
     <div>
-      <h1 id="hero-heading" class="hero__headline">Jackson Kracht</h1>
-      <p class="hero__intro">
-        I’m a political science student at the University of Florida with interests in law,
-        public policy, and technology. Outside of class, I spend much of my time working with
-        student organizations, building software projects, and doing photography.
-      </p>
+      <h1 id="hero-heading" class="hero__headline">{home.headline}</h1>
+      <p class="hero__intro">{home.introduction}</p>
     </div>
 
     <figure class="hero__portrait">
@@ -23,7 +35,7 @@ import { selectedWork } from "../data/site";
         formats={["avif", "webp"]}
         widths={[480, 720, 960, 1350]}
         sizes="(min-width: 60rem) 26rem, (min-width: 40rem) 24rem, 100vw"
-        alt="Jackson Kracht smiling outdoors in a blue suit, light blue shirt, and red striped tie, with a modern building and a palm trunk softly out of focus behind him."
+        alt={home.alt}
         loading="eager"
         fetchpriority="high"
       />
@@ -32,9 +44,10 @@ import { selectedWork } from "../data/site";
 
   <!-- Selected work ------------------------------------------------------->
   <section id="selected-work" class="work wrap" aria-labelledby="work-heading">
-    <h2 id="work-heading">Selected work</h2>
+    <h2 id="work-heading">{home.sectionTitle}</h2>
     <div>
-      <ul class="work-index">
+      {sectionIntro && <p class="section-intro">{sectionIntro}</p>}
+      {selectedWork.length > 0 && <ul class="work-index">
         {
           selectedWork.map((item) => (
             <li>
@@ -43,7 +56,7 @@ import { selectedWork } from "../data/site";
             </li>
           ))
         }
-      </ul>
+      </ul>}
       <nav class="work__all" aria-label="Explore more">
         <a href="/work/">All projects</a>
         <a href="/writing/">Writing</a>
@@ -101,6 +114,12 @@ import { selectedWork } from "../data/site";
   .work h2 {
     font-size: var(--step-3);
     font-variation-settings: "opsz" 48;
+  }
+
+  .section-intro {
+    max-width: var(--measure);
+    margin-bottom: var(--space-l);
+    color: var(--ink-muted);
   }
 
   .work-index {

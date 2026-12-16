@@ -12,7 +12,8 @@ interface Props {
 
 const { image, alt, caption, size = "column", align } = Astro.props;
 const assets = import.meta.glob<{ default: ImageMetadata }>(
-  "/src/assets/work/*/*.{png,jpg,jpeg,webp,avif}",
+  ["/src/assets/{work,writing}/*/*.{png,jpg,jpeg,webp,avif}", "/src/assets/about/*.{png,jpg,jpeg,webp,avif}"],
+  { caseSensitive: false },
 );
 const load = assets[image];
 if (!load || !alt?.trim()) throw new Error(`Check the project image and alt text for ${image}`);

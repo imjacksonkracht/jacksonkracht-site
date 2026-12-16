@@ -1,9 +1,7 @@
 ---
 import { getCollection, render } from "astro:content";
+import { components } from "../../components/article";
 import Base from "../../layouts/Base.astro";
-import ProjectImage from "../../components/ProjectImage.astro";
-import ImagePair from "../../components/ImagePair.astro";
-import Quotation from "../../components/Quotation.astro";
 
 export async function getStaticPaths() {
   const projects = (await getCollection("work")).sort((a, b) => a.data.order - b.data.order);
@@ -31,8 +29,8 @@ const d = project.data;
     </header>
 
     <div class="reading-layout">
-      <div class="essay-body essay-body--work">
-        <Content components={{ ProjectImage, WrappedImage: ProjectImage, ImagePair, Quotation }} />
+      <div class="essay-body">
+        <Content components={components} />
       </div>
 
       <aside aria-label="About this project">
