@@ -1,0 +1,48 @@
+---
+import Base from "../layouts/Base.astro";
+import { name, resume } from "../data/site";
+---
+
+<Base title="Résumé" description={`${name}’s résumé, including professional experience, education, leadership, and skills.`}>
+  <section class="wrap">
+    <header class="page-intro resume-intro">
+      <h1>Résumé</h1>
+      <div class="resume-actions">
+        <a href={resume} target="_blank" rel="noopener" aria-label="Open résumé PDF in a new tab">Open PDF</a>
+        <a href={resume} download>Download PDF</a>
+      </div>
+    </header>
+
+    <iframe
+      class="resume-document"
+      src={resume}
+      title={`${name}’s résumé (PDF)`}
+    ></iframe>
+  </section>
+</Base>
+
+<style>
+  .resume-intro {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-m);
+  }
+
+  .resume-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs) var(--space-m);
+    font-size: 0.9375rem;
+    color: var(--accent);
+  }
+
+  .resume-document {
+    display: block;
+    width: 100%;
+    height: clamp(30rem, 85vh, 70rem);
+    border: 1px solid var(--rule);
+    background: #f6f6f4;
+  }
+</style>

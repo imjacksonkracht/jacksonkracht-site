@@ -55,7 +55,7 @@ const routeOf = (f) => "/" + rel(f).replace(/index\.html$/, "");
 // --- Routes ------------------------------------------------------------------
 // Protect established slugs independently of the build. A writing entry in
 // progress belongs on the index only, even if its MDX contains draft text.
-const expectedRoutes = ["/", "/about/", "/work/", "/writing/", "/photography/"];
+const expectedRoutes = ["/", "/about/", "/work/", "/writing/", "/photography/", "/resume/"];
 const established = {
   work: ["lexsheet", "kracht-law-firm", "personal-os", "chamber-archive"],
   writing: ["imf-central-bank-independence", "human-achievement-and-ai", "independent-ballot"],
