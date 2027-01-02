@@ -32,7 +32,7 @@ const caption = (label = "Caption") => fields.text({ label, multiline: true });
 export const contactOptions = [
   { label: "Email", value: "email" },
   { label: "LinkedIn", value: "linkedin" },
-  { label: "Résumé", value: "resume" },
+  { label: "Resume", value: "resume" },
   { label: "Photos by Jackson", value: "portfolio" },
 ] as const;
 

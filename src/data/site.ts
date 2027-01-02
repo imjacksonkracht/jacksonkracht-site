@@ -6,7 +6,7 @@ export const footerText = (settings as { footerText?: string }).footerText || na
 export const contacts = {
   email: { label: "Email", href: "mailto:" + email },
   linkedin: { label: "LinkedIn", href: linkedin },
-  resume: { label: "Résumé", href: "/resume/" },
+  resume: { label: "Resume", href: "/resume/" },
   portfolio: { label: "Photos by Jackson", href: portfolio },
 };
 export const contactLinks = Object.values(contacts);

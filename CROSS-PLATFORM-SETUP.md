@@ -22,7 +22,7 @@ Install:
 4. **VS Code**: <https://code.visualstudio.com>. The "Astro" extension is optional
    but helpful.
 5. **Codex** and/or **Claude Code**, if you use them (see section 4).
-6. *Optional:* **poppler**, for the full PDF scan in `npm run verify` (see section 7).
+6. **poppler**, required to generate the inline resume preview and run the full PDF scan in `npm run verify` (see section 7).
    Install it with `scoop install poppler` or `choco install poppler`, then open a new
    terminal and check `pdftotext -v`.
 
@@ -143,7 +143,7 @@ of passing silently.
 
 | Check | Needs | On a fresh Windows clone |
 | --- | --- | --- |
-| PDF page-text privacy scan | poppler (`pdftotext`, `pdfinfo`) | Skipped until poppler is installed |
+| PDF page-text privacy scan | poppler (`pdftotext`, `pdfinfo`) | Installed for local builds and preview generation |
 | Project-specific privacy patterns | `private/check-patterns.json` | Skipped: the file lives only on the Mac |
 | Approved titles and descriptions | `docs/EDITORIAL-REVIEW-FINAL.md` | Skipped: the file lives only on the Mac |
 

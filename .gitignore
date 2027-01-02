@@ -18,3 +18,7 @@ Thumbs.db
 # and the project-specific check patterns.
 docs/
 private/
+
+# PDF previews are regenerated from the configured resume before each build.
+public/resume-pages/
+src/data/resume-preview.generated.json

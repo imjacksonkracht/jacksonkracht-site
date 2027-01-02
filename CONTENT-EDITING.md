@@ -52,7 +52,7 @@ Open **Pages → Photography**. Edit the two introduction paragraphs and the por
 
 ### Site Settings
 
-Open **Website → Site Settings** for the display name, public email, LinkedIn, résumé link, Photos by Jackson URL, footer text and default search description. A blank footer uses the display name after the copyright year. The homepage headline is separate. Check the header, footer, About links, photography portfolio and writing contact links after a change. Keep the résumé link pointed at a reviewed PDF; it supplies both the embedded preview and the PDF links on `/resume/`.
+Open **Website → Site Settings** for the display name, public email, LinkedIn, resume link, Photos by Jackson URL, footer text and default search description. A blank footer uses the display name after the copyright year. The homepage headline is separate. Check the header, footer, About links, photography portfolio and writing contact links after a change. Keep the resume link pointed at a reviewed PDF in `public/`. The development server and production build automatically generate the inline pages and text version from that PDF using Poppler. Open and download links always use the original PDF. After replacing the PDF, restart the local server (or run `npm run prepare:resume`).
 
 ## Write and add images
 

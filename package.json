@@ -9,7 +9,12 @@
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",
-    "verify": "node scripts/check.mjs"
+    "verify": "node scripts/check.mjs",
+    "prepare:resume": "node scripts/prepare-resume.mjs",
+    "prebuild": "npm run prepare:resume",
+    "predev": "npm run prepare:resume",
+    "preeditor": "npm run prepare:resume",
+    "precheck": "npm run prepare:resume"
   },
   "dependencies": {
     "@astrojs/mdx": "^8.2.0",

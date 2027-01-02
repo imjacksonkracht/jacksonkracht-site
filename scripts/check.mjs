@@ -128,6 +128,18 @@ for (const f of htmlFiles) {
   if (!html.includes('href="#main"') || !html.includes('id="main"')) fail(`${route}: skip link or target missing`);
   if (!/<html lang="en"/.test(html)) fail(`${route}: missing lang`);
 
+  if (/résumé/i.test(html)) fail(`${route}: use the unaccented spelling of resume`);
+  if (route === "/resume/") {
+    if (/<(?:iframe|embed|object)\b/i.test(html)) fail("resume: browser PDF viewer must not be embedded");
+    if (!/<a\b[^>]*href="\/resume\/"[^>]*aria-current="page"/i.test(html))
+      fail("resume: active navigation link missing");
+    if (settings.resume.startsWith("/") && !settings.resume.startsWith("//")) {
+      if (!/<img\b[^>]*src="\/resume-pages\/page-1\.svg"/.test(html))
+        fail("resume: inline document preview missing");
+      if (!html.includes("Text version")) fail("resume: accessible text version missing");
+    }
+  }
+
   const h1s = html.match(/<h1[\s>]/g) ?? [];
   if (h1s.length !== 1) fail(`${route}: ${h1s.length} h1 elements`);
   const levels = [...html.matchAll(/<h([1-6])[\s>]/g)].map((m) => +m[1]);

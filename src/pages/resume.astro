@@ -1,23 +1,36 @@
 ---
 import Base from "../layouts/Base.astro";
 import { name, resume } from "../data/site";
+import preview from "../data/resume-preview.generated.json";
 ---
 
-<Base title="Résumé" description={`${name}’s résumé, including professional experience, education, leadership, and skills.`}>
+<Base title="Resume" description={`${name}’s resume, including professional experience, education, leadership, and skills.`}>
   <section class="wrap">
     <header class="page-intro resume-intro">
-      <h1>Résumé</h1>
+      <h1>Resume</h1>
       <div class="resume-actions">
-        <a href={resume} target="_blank" rel="noopener" aria-label="Open résumé PDF in a new tab">Open PDF</a>
+        <a href={resume} target="_blank" rel="noopener" aria-label="Open resume PDF in a new tab">Open PDF</a>
         <a href={resume} download>Download PDF</a>
       </div>
     </header>
 
-    <iframe
-      class="resume-document"
-      src={resume}
-      title={`${name}’s résumé (PDF)`}
-    ></iframe>
+    {preview.pages.length > 0 && (
+      <div class="resume-document">
+        {preview.pages.map((page, index) => (
+          <img
+            src={page.src}
+            width={page.width}
+            height={page.height}
+            alt={`Page ${index + 1} of ${name}’s resume. A text version follows.`}
+            loading={index === 0 ? "eager" : "lazy"}
+          />
+        ))}
+        <details class="resume-text">
+          <summary>Text version</summary>
+          <div>{preview.text}</div>
+        </details>
+      </div>
+    )}
   </section>
 </Base>
 
@@ -39,10 +52,34 @@ import { name, resume } from "../data/site";
   }
 
   .resume-document {
+    max-width: 62rem;
+    margin-inline: auto;
+  }
+
+  .resume-document img {
     display: block;
     width: 100%;
-    height: clamp(30rem, 85vh, 70rem);
-    border: 1px solid var(--rule);
-    background: #f6f6f4;
+    height: auto;
+  }
+
+  .resume-document img + img {
+    margin-top: var(--space-l);
+  }
+
+  .resume-text {
+    margin-top: var(--space-l);
+    color: var(--ink-muted);
+  }
+
+  .resume-text summary {
+    cursor: pointer;
+    color: var(--accent);
+    font-size: 0.9375rem;
+  }
+
+  .resume-text div {
+    margin-top: var(--space-m);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
   }
 </style>

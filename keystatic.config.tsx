@@ -171,7 +171,7 @@ export default config({
         name: text("Display name"),
         email: fields.text({ label: "Email", validation: { ...required, pattern: { regex: /^[^\s@]+@[^\s@]+\.[^\s@]+$/, message: "Enter an email address." } } }),
         linkedin: fields.url({ label: "LinkedIn URL", validation: required }),
-        resume: pdf("Résumé PDF", true),
+        resume: pdf("Resume PDF", true),
         portfolio: fields.url({ label: "Photos by Jackson URL", validation: required }),
         footerText: fields.text({ label: "Footer text", description: "Defaults to the display name after the copyright year." }),
         description: text("Default search description", true),
